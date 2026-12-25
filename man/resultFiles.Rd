@@ -31,6 +31,7 @@ system.file("extdata/yaml", package = "ScrambledTreeBuilder") |> resultFiles()
 }
 \seealso{
 Other Data load functions:
+\code{\link[=combineBranches]{combineBranches()}},
 \code{\link[=formatStats]{formatStats()}}
 }
 \author{
