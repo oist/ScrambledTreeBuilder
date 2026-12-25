@@ -4,15 +4,15 @@
 \alias{recordAncestor}
 \title{Record ancestor node ID of a pair}
 \usage{
-recordAncestor(df, tree)
+recordAncestor(pairwise_data, tree)
 }
 \arguments{
-\item{df}{A results data frame created with the \code{extractValues()} function}
+\item{pairwise_data}{A results data frame created with the \code{extractValues()} function}
 
 \item{tree}{A tree created with the \code{makeTidyTree()} function.}
 }
 \value{
-The \code{df} data frame with a new \code{MRCA} column.
+The \code{pairwise_data} data frame with a new \code{MRCA} column.
 }
 \description{
 Given a tree and a results data frame, add a new \code{MRCA} column that records
@@ -24,11 +24,16 @@ recordAncestor(Halo_DF, Halo_Tree)$MRCA
 }
 \seealso{
 Other Functions for trees:
+\code{\link[=ancestralStates]{ancestralStates()}},
 \code{\link[=childSpecies]{childSpecies()}},
 \code{\link[=extractValues]{extractValues()}},
-\code{\link[=subMatrix]{subMatrix()}}
+\code{\link[=makeTraitTibble]{makeTraitTibble()}},
+\code{\link[=salvageSpecies]{salvageSpecies()}},
+\code{\link[=subMatrix]{subMatrix()}},
+\code{\link[=subsampleSpecies]{subsampleSpecies()}}
 
 Other Focal clade functions:
+\code{\link[=cladeBars]{cladeBars()}},
 \code{\link[=eog]{eog()}},
 \code{\link[=focalClade]{focalClade()}},
 \code{\link[=recordClades]{recordClades()}},

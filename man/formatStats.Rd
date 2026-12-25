@@ -24,7 +24,7 @@ one data frame where each row is one pair and each column is one statistic.
 \details{
 The format of the YAML files changed over time and this function has some
 commands that aim at supporting legacy formats, converting column names,
-etc.
+etc.  All the files must have the same fields, and numeric values only.
 }
 \examples{
 yamlFileData <-
@@ -34,10 +34,11 @@ exDataFrame[1:10,1:6]
 }
 \seealso{
 Other Data load functions:
+\code{\link[=combineBranches]{combineBranches()}},
 \code{\link[=resultFiles]{resultFiles()}}
 }
 \author{
-Noah Brenner
+Noa Brenner
 
 Charles Plessy
 }

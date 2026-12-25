@@ -2,7 +2,7 @@
 #'
 #' Make a matrix from a data frame containing species data.
 #'
-#' @param DF Data frame containing species information, produced with [`formatStats()`]
+#' @param pairwise_data Data frame containing species information, produced with [`formatStats()`]
 #' @param column The variable from the data frame to extract species data from.
 #' @param defaultDiagonal Maximum possible value of variable.
 #' @param defaultValue Minimum possible value of variable.
@@ -27,38 +27,45 @@
 #' @author Charles Plessy
 #' @author Anika Mittal
 #'
+#' @importFrom matrixStats colAlls rowAlls
+#'
 #' @export
 #'
 #' @examples
+#' makeMatrix(Halo_DF, "percent_difference_global", 0)
+#'
+#' # Missing values get NA by default unless specified in the 4th argument,
+#' # or imputed from the reverse pair.
 #' df <- Halo_DF
-#'
-#' # Missing values get NA by default unless specified in the 4th argument.
 #' df["Salarchaeum_japonicum___Haloferax_volcanii", "percent_difference_global"] <- NA
-#'
-#' makeMatrix(df, "percent_difference_global", 0)
 #' makeMatrix(df, "percent_difference_global", 0, impute = "average")
-#'
-#' # NA value imputation with missForest use random numbers
-#' set.seed(1664)
-#' df["Haloferax_volcanii___Salarchaeum_japonicum", "percent_difference_global"] <- NA
-#' makeMatrix(df, "percent_difference_global", 0, impute =    "average")
-#' makeMatrix(df, "percent_difference_global", 0, impute = "missForest")
-#' makeMatrix(df, "percent_difference_global", 0, impute = "missForest2")
-#'
-#' # Warns and returns NULL if column not found
-#' makeMatrix(df, "you_will_never_find_this_column", 0, 50)
 
-makeMatrix <- function(DF, column="", defaultDiagonal = 100, defaultValue = NA, impute = c("no", "average", "missForest", "missForest2"), ...) {
-  if(is.null(DF[[column]])) {
+makeMatrix <- function(pairwise_data, column="", defaultDiagonal = 100, defaultValue = NA, impute = c("no", "average", "missForest", "missForest2"), ...) {
+  if(is.null(pairwise_data[[column]])) {
     warning("Column ", dQuote(column), " not found.")
     return(NULL)
   }
   impute <- match.arg(impute)
-  all_species <- sort(unique(c(DF$species1, DF$species2)))
+  m <- .makeMatrix(pairwise_data, column)
+  problRow <- names(which(rowAlls(m == 0, na.rm = TRUE)))
+  problCol <- names(which(colAlls(m == 0, na.rm = TRUE)))
+  if (length(c(problRow, problCol)) !=0 )
+    stop ("Problematic species: ", paste(unique(c(problRow, problCol)), collapse=", "))
+  diag(m) <- defaultDiagonal
+  m <- .imputeMatrix(m, defaultValue, impute, ...)
+  attr(m, "builtWith") <- column
+  m
+}
+
+.makeMatrix <- function(pairwise_data, column="") {
+  all_species <- sort(unique(c(pairwise_data$species1, pairwise_data$species2)))
   m <- matrix(NA, nrow = length(all_species), ncol = length(all_species))
   colnames(m) <- rownames(m) <- all_species
-  diag(m) <- defaultDiagonal
-  m[cbind(DF$species1, DF$species2)] <- DF[[column]]
+  m[cbind(pairwise_data$species1, pairwise_data$species2)] <- pairwise_data[[column]]
+  m
+}
+
+.imputeMatrix <- function(m, defaultValue, impute, ...) {
 
   fillSymmetricNA <- function(mat) {
     na_pos <- which(is.na(mat) & !is.na(t(mat)), arr.ind = TRUE)
@@ -97,8 +104,5 @@ makeMatrix <- function(DF, column="", defaultDiagonal = 100, defaultValue = NA, 
                            missForest  = imputeForest,
                            missForest2 = imputeForest2)
 
-  m <- imputeFunction(m, defaultValue)
-
-  attr(m, "builtWith") <- column
-  return(m)
+  imputeFunction(m, defaultValue)
 }

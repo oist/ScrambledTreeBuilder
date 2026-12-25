@@ -14,7 +14,7 @@
 #' Get all leaves descending from a given node, grouped by its direct descendants.
 #'
 #' @param node_id An integer corresponding to the node ID.
-#' @param tree A [`ConvenientTblTree`] object.
+#' @param tree A [`stbTree`] object.
 #'
 #' @return A named list mapping each direct descendant node ID to the IDs of its descendant leaves (a list of lists).
 #'
@@ -29,7 +29,7 @@ getLeaves <- function(node_id, tree){
 #' This method computes the cumulative sum of branch lengths along the path 
 #' from the root to each node in the tree.
 #'
-#' @param tree A [`ConvenientTblTree`] object.
+#' @param tree A [`stbTree`] object.
 #' @param rootId The node ID of the root (column `node` in `tree`).
 #'
 #' @return The given tree with an additional `cumBranchLen` column containing the cumulative sum of branch lengths for each node.
@@ -104,7 +104,7 @@ getTimeTreePairs_onenode <- function(children){
 #' @param nodes A list in which each element corresponds to an ancestral node. 
 #'              Each element was computed with the function `getLeaves` and consists of a named list 
 #'              that maps the ID of each direct descendant node to the IDs of its descendant leaves.
-#' @param tree A [`ConvenientTblTree`] object.
+#' @param tree A [`stbTree`] object.
 #' @param ncbi_ids_timetree A list of NCBI ids that appear in the TimeTree database.
 #'
 #' @return A named list that maps each ancestral node to pairs of leaves, identified by their node IDs. 
@@ -482,7 +482,7 @@ theme_base_plot <- function(base_size = 14, base_family = "sans") {
 #' divergence time (taken from TimeTree) and cumulative branch length
 #' for the whole clade.
 #'
-#' @param tree A [`ConvenientTblTree`] object.
+#' @param tree A [`stbTree`] object.
 #' @param cladeName The name of the analyzed clade.
 #'
 #' @return A `ggplot` object.
@@ -508,7 +508,7 @@ plotDivergenceTimesFromTimeTree <- function(tree, cladeName){
 #' 2. how many ancestral nodes do not have information from TimeTree because all tips belong to the same species;
 #' 3. how many ancestral nodes do not have information from TimeTree, but tips are different species.
 #' 
-#' @param tree A [`ConvenientTblTree`] object.
+#' @param tree A [`stbTree`] object.
 #' @param pathEstimates Named list of dataframes, where each dataframe corresponds to a path from tip to root and its results.
 #' @param cladeName The name of the analyzed clade.
 #'
@@ -714,7 +714,7 @@ inferDivTimesFromTimeTree <- function(node_pairs, timelines){
 #' The method first finds a function describing the relationship between cumulative branch length and divergence time.
 #' It then uses this function to estimate divergence times for nodes that lack them, given their cumulative branch lengths.
 #'
-#' @param pathToRoot A [`ConvenientTblTree`] object containing all nodes along the path from a tip to the root of the tree.
+#' @param pathToRoot A [`stbTree`] object containing all nodes along the path from a tip to the root of the tree.
 #' @param cladeName An optional parameter that describes the dataset.
 #' @param verbose Boolean flag (optional; default value is `FALSE`). 
 #'                If `TRUE`, the function prints messages about the computation and summary statistics for the dataset.
@@ -729,7 +729,7 @@ inferDivTimesFromTimeTree <- function(node_pairs, timelines){
 #'         1. `models`:  a named list of the models actually used to extrapolate the data from TimeTree. 
 #'                       A model passed via the input parameter `models` is omitted if there is 
 #'                       insufficient data to use it. `NULL` is returned if no model was used.
-#'         2. `path`:  the [`ConvenientTblTree`] object received as input with divergence-time estimates assigned 
+#'         2. `path`:  the [`stbTree`] object received as input with divergence-time estimates assigned 
 #'                     to ancestral nodes that lacked them.
 #'         3. `known`: nodes used as the basis for inference.
 #'         4. `unknown`: nodes whose divergence times were inferred.
@@ -812,7 +812,7 @@ inferDivTimesFromExtrapolation <- function(pathToRoot, cladeName=NULL, verbose=F
 #' This method infers the divergence time of ancestral nodes based on the information from TimeTree when available, and
 #' by extrapolating this information to other nodes without this information when possible.
 #'
-#' @param tree A [`ConvenientTblTree`] object.
+#' @param tree A [`stbTree`] object.
 #' @param timelines An optional named list of data frames, where each name corresponds to an NCBI ID. 
 #'                  Each element in the list is a data frame containing the timeline from the specified 
 #'                  taxon to the last common ancestor of all cellular organisms. 
@@ -836,7 +836,7 @@ inferDivTimesFromExtrapolation <- function(pathToRoot, cladeName=NULL, verbose=F
 #'                `t_exp` (Exponential model),`t_power` (Power-law model).
 #'
 #' @return  A named list with the following information:
-#'          1. `tree`:  A [`ConvenientTblTree`] object with the following additional columns: 
+#'          1. `tree`:  A [`stbTree`] object with the following additional columns: 
 #'                      `divergenceTime` (the estimated divergence time for the node, either coming from TimeTree or extrapolated from TimeTree information), 
 #'                      `isTimeExtrapolated` (`FALSE` if the divergence time comes directly from TimeTree, `TRUE` if it is extrapolated from TimeTree),
 #'                      `cumBranchLen` (the sum of the edge lengths from the root to the node), 
@@ -1022,7 +1022,7 @@ inferDivergenceTimes <- function(tree, timelines=NULL, cladeName=NULL, savePlots
 #' 2. Checks the accuracy of different models for extrapolating the TimeTree information,
 #'    by "erasing" some known points and comparing the estimates with the true values.
 #'
-#' @param tree A [`ConvenientTblTree`] object.
+#' @param tree A [`stbTree`] object.
 #' @param timelines An optional named list of data frames, where each name corresponds to an NCBI ID. 
 #'                  Each element in the list is a data frame containing the timeline from the specified 
 #'                  taxon to the last common ancestor of all cellular organisms. 

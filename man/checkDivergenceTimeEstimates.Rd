@@ -12,7 +12,7 @@ checkDivergenceTimeEstimates(
 )
 }
 \arguments{
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 
 \item{timelines}{An optional named list of data frames, where each name corresponds to an NCBI ID.
 Each element in the list is a data frame containing the timeline from the specified

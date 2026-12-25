@@ -11,7 +11,7 @@ getTimeTreePairs(nodes, tree, ncbi_ids_timetree)
 Each element was computed with the function \code{getLeaves} and consists of a named list
 that maps the ID of each direct descendant node to the IDs of its descendant leaves.}
 
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 
 \item{ncbi_ids_timetree}{A list of NCBI ids that appear in the TimeTree database.}
 }

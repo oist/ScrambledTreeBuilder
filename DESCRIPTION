@@ -1,12 +1,27 @@
 Package: ScrambledTreeBuilder
 Title: Builds Phylogenetic Trees Showcasing Genome Scrambling in Species
-Version: 1.3.0
+Version: 2.0.0
 Authors@R: 
     c(
-        person("Noa",      "Brenner", email = "brennern@hawaii.edu",    role = c("aut", "cre")),
-        person("Charles",  "Plessy",  email = "charles.plessy@oist.jp", role = c("aut")      ),
-        person("Anika",    "Mittal",  email = "anika.mittal@oist.jp",   role = c("aut")      ),
-        person("Priscila", "Biller",  email = "pribiller@gmail.com",    role = c("aut")      )
+        person("Noa",     "Brenner", 
+               email = "brennern@hawaii.edu",    
+               role = c("aut", "cre"),
+               comment = c(affiliation = "Okinawa Institute of Science and Technology Graduate University")),
+        person("Charles", "Plessy",  
+               email = "charles.plessy@oist.jp", 
+               role = c("aut"),
+               comment = c(affiliation = "Okinawa Institute of Science and Technology Graduate University")),
+        person("Anika",   "Mittal",  
+               email = "anika.mittal@oist.jp",   
+               role = c("aut"),
+               comment = c(affiliation = "Okinawa Institute of Science and Technology Graduate University")),
+        person("Takahiro", "Fujita",  
+               email = "takahiro-fujita@suntory.co.jp",
+               role = c("ctb"),
+               comment = c(affiliation = "Suntory Global Innovation Center Limited")),
+        person("Priscila", "Biller",
+               email = "pribiller@gmail.com",
+               role = c("aut"))
     )
 Description: Formats data from .yaml files, calculates information for each internal tree node, and plots phylogenetic trees.
 License: MIT + file LICENSE
@@ -15,26 +30,31 @@ Roxygen: list(markdown = TRUE)
 Suggests: 
     knitr,
     missForest,
+    patchwork,
     rmarkdown,
     testthat (>= 3.0.0),
     viridis,
-    ggnewscale
+    withr
 Config/testthat/edition: 3
-URL: https://github.com/brennern/ScrambledTreeBuilder, https://brennern.github.io/ScrambledTreeBuilder/
-BugReports: https://github.com/brennern/ScrambledTreeBuilder/issues
+URL: https://github.com/oist/ScrambledTreeBuilder, https://oist.github.io/ScrambledTreeBuilder/
+BugReports: https://github.com/oist/ScrambledTreeBuilder/issues
 Depends: 
     R (>= 4.3.0),
     S7
 LazyData: true
 Imports:
     ape,
-    data.table,
     dplyr,
-    ggplot2,
+    ggplot2 (>= 3.5.0),
     ggforce,
+    ggnewscale,
     ggtree,
+    matrixStats,
     pheatmap,
+    plotly,
     rlang,
+    tibble,
+    tidyselect,
     tidytree,
     treeio,
     purrr,
@@ -45,16 +65,20 @@ Imports:
     minpack.lm
 VignetteBuilder: knitr
 Collate: 
-    'ConvenientTblTree.R'
+    'stbTree.R'
     'subTree.R'
     'FocalClade.R'
     'Haloarchaea.R'
     'MRCAs.R'
     'Remove_outliers.R'
     'ThinByMin.R'
+    'ancestralStates.R'
     'averageResults.R'
     'bootstrapTree.R'
     'childSpecies.R'
+    'cladeBars.R'
+    'combineBranches.R'
+    'data_model.R'
     'ellipsePlot.R'
     'enr.R'
     'eog.R'
@@ -63,14 +87,17 @@ Collate:
     'inferDivergenceTimes.R'
     'makeMatrix.R'
     'makeTidyTree.R'
+    'makeTraitTibble.R'
     'makeValueTibble.R'
     'oikData.R'
     'recordAncestor.R'
     'removeAssemblies.R'
     'resultFiles.R'
+    'salvageSpecies.R'
     'subMatrix.R'
+    'subsampleSpecies.R'
     'timeTree.R'
     'treeHeatMap.R'
     'visualizeTree.R'
     'zzz.R'
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2

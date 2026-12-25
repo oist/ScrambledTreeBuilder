@@ -1,4 +1,4 @@
-#' @include ConvenientTblTree.R
+#' @include stbTree.R
 NULL
 
 #' Make a tidy tree
@@ -7,7 +7,7 @@ NULL
 #' function, and returns it as a [`tibble::tibble`] formatted for the `tidytree`
 #' package.
 #'
-#' @param distMat a distance matrix
+#' @param pairwise_matrix a distance matrix
 #' @param n_bootstrap Integer number of bootstrap replicates (default 0, no bootstrap).
 #'
 #' @return A `tbl_tree` object.  Bootstrap values will be `NA` if no boostrap is
@@ -20,14 +20,14 @@ NULL
 #'
 #' @export
 
-makeTidyTree <- function(distMat, n_bootstrap = 0) {
-  if (! all(distMat == t(distMat)))
+makeTidyTree <- function(pairwise_matrix, n_bootstrap = 0) {
+  if (! all(pairwise_matrix == t(pairwise_matrix)))
     warning("Input matrix is not symmetric!")
   if (n_bootstrap == 0) {
-    HClust <- hclust(as.dist(distMat), method = "average")
+    HClust <- hclust(as.dist(pairwise_matrix), method = "average")
     tree <- tidytree::as_tibble(tidytree::as.phylo(HClust))
   } else {
-    bt <- residualBootstrapTree(distMat, n_bootstrap = n_bootstrap)
+    bt <- residualBootstrapTree(pairwise_matrix, n_bootstrap = n_bootstrap)
     tree <- tidytree::as_tibble(tidytree::as.phylo(bt$tree))
   }
   makeItConvenient(tree)
@@ -35,20 +35,17 @@ makeTidyTree <- function(distMat, n_bootstrap = 0) {
 
 #' Add needed columns to be convenient
 #'
-#' The `ConvenientTblTree` S7 class is only a draft and lacks validation
+#' The `stbTree` S7 class is only a draft and lacks validation
 #' functions that ensure that an object provides everything expected from
 #' such a tree, in particular the `isTip` and `y` columns that can become
 #' invalid upon subsetting.
 #'
 #' This private function (re)computes `isTip` and `y`.
 #'
-#' @param tree A [`ConvenientTblTree`] object.
+#' @param tree A [`stbTree`] object.
 #'
-#' @returns A [`ConvenientTblTree`] object with valid `isTip` and `y`
+#' @returns A [`stbTree`] object with valid `isTip` and `y`
 #' information.
-#'
-#' @examples
-#' ScrambledTreeBuilder:::makeItConvenient(Halo_Tree)
 
 makeItConvenient <- function(tree) {
   plotted_tree <- visualizeTree(tree)$data # where tree gains isTip, x, y, branch and angle columns

@@ -12,7 +12,7 @@ inferDivTimesFromExtrapolation(
 )
 }
 \arguments{
-\item{pathToRoot}{A \code{\link{ConvenientTblTree}} object containing all nodes along the path from a tip to the root of the tree.}
+\item{pathToRoot}{A \code{\link{stbTree}} object containing all nodes along the path from a tip to the root of the tree.}
 
 \item{cladeName}{An optional parameter that describes the dataset.}
 
@@ -31,7 +31,7 @@ A named list with the following:
 1. \code{models}:  a named list of the models actually used to extrapolate the data from TimeTree.
 A model passed via the input parameter \code{models} is omitted if there is
 insufficient data to use it. \code{NULL} is returned if no model was used.
-2. \code{path}:  the \code{\link{ConvenientTblTree}} object received as input with divergence-time estimates assigned
+2. \code{path}:  the \code{\link{stbTree}} object received as input with divergence-time estimates assigned
 to ancestral nodes that lacked them.
 3. \code{known}: nodes used as the basis for inference.
 4. \code{unknown}: nodes whose divergence times were inferred.

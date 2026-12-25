@@ -4,14 +4,14 @@
 \alias{extractValues}
 \title{Extract values from a matrix.}
 \usage{
-extractValues(node, your_tibble, your_matrix, fun = mean)
+extractValues(node, your_tibble, pairwise_matrix, fun = mean)
 }
 \arguments{
 \item{node}{Node}
 
 \item{your_tibble}{Tibble data developed from tree.}
 
-\item{your_matrix}{Matrix containing species data.}
+\item{pairwise_matrix}{Matrix containing species data.}
 
 \item{fun}{Calculates mean, median, etc. between node values to plot on the tree (default fun is mean)}
 }
@@ -22,13 +22,17 @@ Values to store in a variable (percent difference, scrambling index, etc.)
 Extract values from a matrix.
 }
 \examples{
-unique(Halo_Tree$parent) |> sort() |>
-  purrr::set_names() |> sapply(extractValues, Halo_Tree, Halo_PercentDiff)
+# Average percent difference between the two branches of node 7.
+extractValues(7, Halo_Tree, Halo_PercentDiff)
 }
 \seealso{
 Other Functions for trees:
+\code{\link[=ancestralStates]{ancestralStates()}},
 \code{\link[=childSpecies]{childSpecies()}},
+\code{\link[=makeTraitTibble]{makeTraitTibble()}},
 \code{\link[=recordAncestor]{recordAncestor()}},
-\code{\link[=subMatrix]{subMatrix()}}
+\code{\link[=salvageSpecies]{salvageSpecies()}},
+\code{\link[=subMatrix]{subMatrix()}},
+\code{\link[=subsampleSpecies]{subsampleSpecies()}}
 }
 \concept{Functions for trees}

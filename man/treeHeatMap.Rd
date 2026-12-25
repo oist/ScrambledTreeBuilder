@@ -4,12 +4,12 @@
 \alias{treeHeatMap}
 \title{Clustered heatmap}
 \usage{
-treeHeatMap(mat, tree = NULL, clades = NULL, ...)
+treeHeatMap(pairwise_matrix, tree = NULL, clades = NULL, ...)
 }
 \arguments{
-\item{mat}{a matrix with numerical values.}
+\item{pairwise_matrix}{a matrix with numerical values.}
 
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 
 \item{clades}{A \code{\link{FocalCladeList}} object.}
 
@@ -32,7 +32,9 @@ treeHeatMap(Halo_PercentDiff, Halo_Tree, Halo_FocalClades)
 \seealso{
 Other Plotting functions:
 \code{\link[=MRCA_2D_plot]{MRCA_2D_plot()}},
+\code{\link[=cladeBars]{cladeBars()}},
 \code{\link[=ellipsePlot]{ellipsePlot()}},
+\code{\link[=plotSubsample]{plotSubsample()}},
 \code{\link[=visualizeTree]{visualizeTree()}}
 }
 \author{

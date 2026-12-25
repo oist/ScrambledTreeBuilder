@@ -9,3 +9,9 @@
 ^doc$
 ^Meta$
 ^data-raw$
+^\.positai$
+^\.claude$
+^AGENTS\.md$
+^CLAUDE\.md$
+^AGENTS-sandbox\.md$
+^.*\.RData$

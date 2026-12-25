@@ -5,34 +5,35 @@
 \title{Most recent common ancestors}
 \usage{
 MRCAs(
-  results,
+  pairwise_data,
   clades = NULL,
-  dim1 = "percent_difference_local",
-  dim2 = "index_avg_strandDiscord",
+  x = "percent_difference_local",
+  y = "index_avg_strandDiscord",
   center = mean,
   dispersion = sd
 )
 }
 \arguments{
-\item{results}{A results data frame produed by \code{\link[=formatStats]{formatStats()}}, with MRCAs
+\item{pairwise_data}{A results data frame produced by \code{\link[=formatStats]{formatStats()}}, with MRCAs
 annotated with \code{\link[=recordAncestor]{recordAncestor()}}.}
 
 \item{clades}{A \code{\link{FocalCladeList}} object.}
 
-\item{dim1, dim2}{the name of the pairwise statistics to summarise.}
+\item{x, y}{the name of the pairwise statistics to summarise.}
 
 \item{center, dispersion}{Functions to compute a representation of the
 central tendency and the dispersion of the values for each MRCA.}
 }
 \value{
-A tibble (\link[tibble:tbl_df-class]{tibble::tbl_df}) ready for \code{\link{MRCA_2D_plot}}.
+A tibble (\link[tibble:tbl_df-class]{tibble::tbl_df}), the raw and aggregated
+information provided as one pair of \code{x} and \code{y} coordinates per line.
+
+This function is run directly by \code{\link{MRCA_2D_plot}}, therefore it is not
+exported anymore.
 }
 \description{
 Summarise statistics for MRCAs
 }
-\examples{
-MRCAs(Halo_DF, Halo_FocalClades)
-}
 \author{
-Charles Plessy
+Charles Plessy, Takahiro Fujita
 }

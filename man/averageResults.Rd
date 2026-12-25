@@ -4,10 +4,10 @@
 \alias{averageResults}
 \title{Average results}
 \usage{
-averageResults(df)
+averageResults(pairwise_data)
 }
 \arguments{
-\item{df}{A results data frame produced by \code{\link[=formatStats]{formatStats()}} (therefore)
+\item{pairwise_data}{A results data frame produced by \code{\link[=formatStats]{formatStats()}} (therefore)
 having a proper \code{lab} column.}
 }
 \value{
@@ -21,6 +21,9 @@ want to plot only one point per pair.  This function produces the averages.
 }
 \examples{
 averageResults(Halo_DF)
+}
+\seealso{
+\code{\link[=MRCA_2D_plot]{MRCA_2D_plot()}}
 }
 \author{
 Charles Plessy

@@ -7,7 +7,7 @@
 plotDivergenceTimesFromTimeTree(tree, cladeName)
 }
 \arguments{
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 
 \item{cladeName}{The name of the analyzed clade.}
 }

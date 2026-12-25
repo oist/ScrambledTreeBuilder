@@ -8,7 +8,7 @@
 focalClade(Tibble, left, right, color, displayName)
 }
 \arguments{
-\item{Tibble}{A \code{\link{ConvenientTblTree}} object.}
+\item{Tibble}{A \code{\link{stbTree}} object.}
 
 \item{left, right}{Leaf labels whose most common recent ancestor will define
 the clade}
@@ -30,6 +30,7 @@ visualizeTree(Halo_Tree) + clades
 }
 \seealso{
 Other Focal clade functions:
+\code{\link[=cladeBars]{cladeBars()}},
 \code{\link[=eog]{eog()}},
 \code{\link[=recordAncestor]{recordAncestor()}},
 \code{\link[=recordClades]{recordClades()}},

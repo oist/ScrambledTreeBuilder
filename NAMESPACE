@@ -2,10 +2,12 @@
 
 export(FocalCladeList)
 export(MRCA_2D_plot)
-export(MRCAs)
+export(ancestralStates)
 export(averageResults)
 export(childSpecies)
+export(cladeBars)
 export(cladeENRtable)
+export(combineBranches)
 export(computeENR)
 export(ellipsePlot)
 export(eog)
@@ -16,59 +18,92 @@ export(getDivergenceTime)
 export(getTimeline)
 export(makeMatrix)
 export(makeTidyTree)
+export(makeTraitTibble)
 export(makeValueTibble)
 export(orderWithTree)
+export(plotSubsample)
 export(recordAncestor)
 export(recordClades)
 export(removeAssemblies)
 export(remove_outliers)
 export(residualBootstrapTree)
 export(resultFiles)
+export(salvageSpecies)
 export(subMatrix)
 export(subTree)
+export(subsampleSpecies)
 export(thinByMin)
 export(treeHeatMap)
 export(visualizeTree)
 import(S7)
 importFrom(ape,
+  ace,
   as.phylo,
   cophenetic.phylo,
+  node.depth.edgelength,
   prop.clades,
   prop.part
 )
 importFrom(dplyr,
   across,
+  any_of,
   arrange,
+  bind_rows,
   case_when,
   desc,
   filter,
   group_by,
+  left_join,
   mutate,
   n,
   pull,
+  slice_max,
   summarise,
   summarize,
   sym,
-  ungroup,
+  transmute,
   where
 )
 importFrom(ggforce,geom_mark_ellipse)
+importFrom(ggnewscale,new_scale_colour)
 importFrom(ggplot2,
   aes,
+  element_line,
+  element_text,
+  facet_wrap,
   geom_errorbar,
   geom_errorbarh,
+  geom_histogram,
+  geom_label,
   geom_point,
+  geom_rect,
+  geom_text,
   ggplot,
+  guide_legend,
+  guides,
   labs,
+  position_nudge,
+  scale_alpha_identity,
   scale_color_manual,
+  scale_colour_manual,
   scale_fill_manual,
+  scale_linetype_manual,
+  scale_size_identity,
   scale_x_continuous,
   scale_y_continuous,
+  theme,
   theme_bw,
-  theme_minimal
+  theme_minimal,
+  unit
+)
+importFrom(ggtree,
+  geom_tiplab,
+  geom_tippoint,
+  ggtree
 )
 importFrom(grDevices,
   dev.off,
+  hcl.colors,
   png
 )
 importFrom(graphics,
@@ -80,6 +115,10 @@ importFrom(httr,
   GET,
   content
 )
+importFrom(matrixStats,
+  colAlls,
+  rowAlls
+)
 importFrom(mgcv,
   Predict.matrix,
   gam,
@@ -90,7 +129,11 @@ importFrom(mgcv,
 )
 importFrom(minpack.lm,nlsLM)
 importFrom(pheatmap,pheatmap)
-importFrom(rlang,.data)
+importFrom(plotly,ggplotly)
+importFrom(rlang,
+  .data,
+  .env
+)
 importFrom(scam,scam)
 importFrom(stats,
   Gamma,
@@ -110,16 +153,21 @@ importFrom(stats,
   sd,
   setNames
 )
+importFrom(tibble,tibble)
+importFrom(tidyselect,all_of)
 importFrom(tidytree,
+  as.phylo,
   as.treedata,
   as_tibble,
   child,
   offspring,
   tree_subset
 )
+importFrom(tools,file_path_sans_ext)
 importFrom(treeio,MRCA)
 importFrom(utils,
   combn,
+  head,
   read.csv,
   read.delim
 )

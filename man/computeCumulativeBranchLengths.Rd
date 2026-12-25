@@ -7,7 +7,7 @@
 computeCumulativeBranchLengths(tree, rootId = NULL)
 }
 \arguments{
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 
 \item{rootId}{The node ID of the root (column \code{node} in \code{tree}).}
 }

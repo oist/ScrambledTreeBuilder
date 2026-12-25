@@ -4,34 +4,55 @@
 \alias{MRCA_2D_plot}
 \title{2D MRCA plot}
 \usage{
-MRCA_2D_plot(tb, errorbars = FALSE, xlim = 40, ylim = 1)
+MRCA_2D_plot(
+  pairwise_data,
+  clades = NULL,
+  x = "percent_difference_local",
+  y = "index_avg_strandDiscord",
+  errorbars = TRUE,
+  pairs = TRUE,
+  xlim = 40,
+  ylim = 1
+)
 }
 \arguments{
-\item{tb}{A tibble produced by \code{\link{MRCAs}}.}
+\item{pairwise_data}{A results data frame produced by \code{\link[=formatStats]{formatStats()}}, with MRCAs
+annotated with \code{\link[=recordAncestor]{recordAncestor()}}.}
+
+\item{clades}{A \code{\link{FocalCladeList}} object.}
+
+\item{x, y}{Column names for the statistics to plot.}
 
 \item{errorbars}{Plot the error bars?}
 
+\item{pairs}{Plot the pairs?}
+
 \item{xlim, ylim}{Maximal X and Y value.}
 }
+\value{
+A \code{\link[ggplot2:ggplot2]{ggplot2::ggplot2}} object in which some information was added
+for the \code{\link[plotly:ggplotly]{plotly::ggplotly}} function to generate hover information.
+}
 \description{
-2D plot of the statistics extracted for each MRCA.
+2D plot of the statistics extracted for each MRCA.  Optionally plots error
+bars and the pair data in addition to its aggregated statistics.
 }
 \examples{
-(p <- MRCAs(Halo_DF, Halo_FocalClades) |> MRCA_2D_plot() +
-  ggplot2::labs(x="nucl. diff", y="scrambling"))
-p + ggplot2::geom_point(
-  data=Halo_DF,
-  ggplot2::aes(x = percent_difference_local,
-               y = index_avg_strandDiscord,
-               color = focalClade))
+MRCA_2D_plot(Halo_DF, Halo_FocalClades) + ggplot2::labs(x="nucl. diff", y="scrambling")
+MRCA_2D_plot(averageResults(Halo_DF), Halo_FocalClades)
+MRCA_2D_plot(Halo_DF, Halo_FocalClades) |> plotly::ggplotly(tooltip ="text")
 }
 \seealso{
+\code{\link[=averageResults]{averageResults()}}
+
 Other Plotting functions:
+\code{\link[=cladeBars]{cladeBars()}},
 \code{\link[=ellipsePlot]{ellipsePlot()}},
+\code{\link[=plotSubsample]{plotSubsample()}},
 \code{\link[=treeHeatMap]{treeHeatMap()}},
 \code{\link[=visualizeTree]{visualizeTree()}}
 }
 \author{
-Charles Plessy
+Charles Plessy, Takahiro Fujita
 }
 \concept{Plotting functions}

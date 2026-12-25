@@ -14,7 +14,7 @@ inferDivergenceTimes(
 )
 }
 \arguments{
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 
 \item{timelines}{An optional named list of data frames, where each name corresponds to an NCBI ID.
 Each element in the list is a data frame containing the timeline from the specified
@@ -44,7 +44,7 @@ Available options: \code{t_gam} (Generalized Additive Model),\code{t_scam} (Shap
 }
 \value{
 A named list with the following information:
-1. \code{tree}:  A \code{\link{ConvenientTblTree}} object with the following additional columns:
+1. \code{tree}:  A \code{\link{stbTree}} object with the following additional columns:
 \code{divergenceTime} (the estimated divergence time for the node, either coming from TimeTree or extrapolated from TimeTree information),
 \code{isTimeExtrapolated} (\code{FALSE} if the divergence time comes directly from TimeTree, \code{TRUE} if it is extrapolated from TimeTree),
 \code{cumBranchLen} (the sum of the edge lengths from the root to the node),

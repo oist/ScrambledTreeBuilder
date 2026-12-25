@@ -9,7 +9,7 @@ getLeaves(node_id, tree)
 \arguments{
 \item{node_id}{An integer corresponding to the node ID.}
 
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 }
 \value{
 A named list mapping each direct descendant node ID to the IDs of its descendant leaves (a list of lists).

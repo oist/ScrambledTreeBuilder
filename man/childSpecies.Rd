@@ -7,7 +7,7 @@
 childSpecies(tree, node)
 }
 \arguments{
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 
 \item{node}{An internal node in that tree.}
 }
@@ -23,9 +23,13 @@ childSpecies(Halo_Tree, 7)
 }
 \seealso{
 Other Functions for trees:
+\code{\link[=ancestralStates]{ancestralStates()}},
 \code{\link[=extractValues]{extractValues()}},
+\code{\link[=makeTraitTibble]{makeTraitTibble()}},
 \code{\link[=recordAncestor]{recordAncestor()}},
-\code{\link[=subMatrix]{subMatrix()}}
+\code{\link[=salvageSpecies]{salvageSpecies()}},
+\code{\link[=subMatrix]{subMatrix()}},
+\code{\link[=subsampleSpecies]{subsampleSpecies()}}
 }
 \author{
 Noa Brenner

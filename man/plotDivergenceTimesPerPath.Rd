@@ -7,7 +7,7 @@
 plotDivergenceTimesPerPath(tree, pathEstimates, cladeName)
 }
 \arguments{
-\item{tree}{A \code{\link{ConvenientTblTree}} object.}
+\item{tree}{A \code{\link{stbTree}} object.}
 
 \item{pathEstimates}{Named list of dataframes, where each dataframe corresponds to a path from tip to root and its results.}
 
