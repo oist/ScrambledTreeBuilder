@@ -44,7 +44,6 @@ Depends:
 LazyData: true
 Imports:
     ape,
-    data.table,
     dplyr,
     ggplot2 (>= 3.5.0),
     ggforce,

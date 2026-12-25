@@ -165,6 +165,7 @@ importFrom(tools,file_path_sans_ext)
 importFrom(treeio,MRCA)
 importFrom(utils,
   combn,
+  head,
   read.csv,
   read.delim
 )

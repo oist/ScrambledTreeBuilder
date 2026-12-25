@@ -34,6 +34,8 @@
 #' @param keep Species already kept, which count as representatives of the
 #'        sides of weakly supported nodes.
 #'
+#' @importFrom utils head
+#'
 #' @returns A data frame with one row per salvaged species, with columns
 #' `species` and `reason`.  Pass `c(keep, salvaged$species)` to the `keep`
 #' argument of [subsampleSpecies()].

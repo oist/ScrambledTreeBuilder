@@ -13,7 +13,8 @@ test_that("focalClade() records the clade at the MRCA of two species", {
 test_that("focalClade() objects match the Halo_FocalClades example data", {
   cl <- focalClade(Halo_Tree, "Haloferax_mediterranei", "Haloferax_volcanii",
                    "green3", "Haloferax")
-  expect_equal(cl, Halo_FocalClades$Haloferax)
+  # Not the objects themselves, whose attributes depend on the version of S7.
+  expect_equal(S7::props(cl), S7::props(Halo_FocalClades$Haloferax))
 })
 
 test_that("FocalCladeList() is a named list of focal clades", {
