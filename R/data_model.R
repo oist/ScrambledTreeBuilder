@@ -3,98 +3,53 @@
 #' @title Core Data Objects and Their Relationships
 #'
 #' @description
-#' This manual describes the core data objects used throughout the STB
-#' framework, their expected structure, and the relationships that govern how
-#' data flow through the analytical pipeline.
-#'
-#' The STB data model is intentionally declarative: YAML inputs define intent
-#' and configuration, while derived objects capture computational structure.
-#' This separation supports reproducibility, extensibility, and method
-#' substitution without altering conceptual semantics.
+#' The data objects used in this package, in the order in which an analysis
+#' creates them, and the functions that make and annotate them.
 #'
 #' @details
-#' ## Model Overview
+#' ## YAML files
 #'
-#' The STB data model is organized into three conceptual layers:
+#' The input is one YAML file per alignment, named `<target>___<query>.yaml`
+#' after the two genomes, and produced by the pipeline
+#' <https://github.com/oist/plessy_nf_GenomicBreaks/>.  It contains numeric
+#' statistics, such as the length of the alignment, the percent identity or
+#' the strand randomisation index.  List the files with [`resultFiles()`].
 #'
-#' 1. **YAML input specifications**
-#' 2. **Derived core data objects**
-#' 3. **Summary and reporting outputs**
+#' ## Results tables (`pairwise_data`)
 #'
-#' These layers are loosely coupled: YAML inputs remain immutable, while
-#' downstream objects may be recomputed or replaced as analytical strategies
-#' evolve.
+#' [`formatStats()`] reads the YAML files into a data frame with one row per
+#' pair of genomes and one column per statistic.  The row names are the names
+#' of the pairs, and the columns `species1` and `species2` are their _target_
+#' and _query_ genomes.  In all-versus-all comparisons each pair is present
+#' twice, with exchanged roles; [`averageResults()`] averages them.  Other
+#' functions add columns:
 #'
-#' ## YAML Inputs
+#' - [`recordAncestor()`] adds `MRCA`, the ID of the node of the most recent
+#'   common ancestor of the pair in a tree (see below).
+#' - [`recordClades()`] adds `focalClade` and `focalColor`.
+#' - [`combineBranches()`] concatenates the tables of clades that were
+#'   aligned separately, and adds `Branch`.
 #'
-#' All analyses begin from one or more YAML input files defining data sources,
-#' metadata, and processing parameters. Each YAML input is expected to contain
-#' the following high‑level fields:
+#' ## Matrices (`pairwise_matrix`)
 #'
-#' - **`InputType`**  
-#'   A scalar character value indicating the semantic role of the input
-#'   (e.g. configuration, experimental data, reference data).
+#' [`makeMatrix()`] turns one statistic of a results table into a square
+#' matrix, where rows are _target_ genomes and columns are _query_ genomes.
 #'
-#' - **`Metadata`**  
-#'   A named list describing dataset provenance, such as collection date,
-#'   source, experimental context, or versioning information.
+#' ## Trees (`species_tree` or `tree`)
 #'
-#' - **`Parameters`**  
-#'   A named list of parameters controlling downstream processing, including
-#'   algorithmic choices, distance metrics, and thresholds.
+#' [`makeTidyTree()`] clusters a symmetric matrix of distances into a tree, a
+#' [`stbTree`] object, which is a table with one row per node.  The tips are
+#' the species, and the internal nodes are their ancestors.
 #'
-#' YAML inputs are treated as declarative specifications and are not mutated
-#' during analysis.
+#' - [`makeValueTibble()`] summarises a matrix on the internal nodes, by
+#'   averaging the pairs that have the same most recent common ancestor.
+#' - [`makeTraitTibble()`] copies the traits of the species to the tips.
 #'
-#' ## Core Data Objects
+#' ## Focal clades
 #'
-#' ### Distance Matrix
-#'
-#' A distance matrix represents pairwise distances between data points derived
-#' from YAML-defined inputs and parameters.
-#'
-#' **Structure**
-#'
-#' - **Rows** – Identifiers corresponding to individual data points  
-#' - **Columns** – Pairwise distance values computed under a defined metric
-#'
-#' Distance matrices form the quantitative substrate for clustering and
-#' hierarchical inference.
-#'
-#' ### Tree Objects
-#'
-#' Tree objects encode hierarchical relationships inferred from distance
-#' matrices, typically via clustering or agglomerative algorithms.
-#'
-#' **Key components**
-#'
-#' - **Nodes** – Leaves or internal nodes representing data points or clusters  
-#' - **Edges** – Connections encoding hierarchical structure and ordering
-#'
-#' Tree objects capture structure rather than raw measurements and are commonly
-#' used for traversal, annotation, and visualization.
-#'
-#' ## Functions
-#'
-#' ### `formatStats`
-#'
-#' The `formatStats` function produces standardized, human‑readable statistical
-#' summaries derived from core data objects.
-#'
-#' **Conceptual flow**
-#'
-#' 1. **Input** – Raw statistics computed from distance matrices, tree objects,
-#'    or both  
-#' 2. **Processing** – Transformation and formatting into a consistent schema  
-#' 3. **Output** – Structured summaries suitable for reporting or interpretation
-#'
-#' ## Relationships Between Objects
-#'
-#' Distance matrices are derived directly from YAML inputs and serve as inputs
-#' to clustering procedures that generate tree objects. Statistical summaries
-#' returned by `formatStats` may draw on properties of both distance matrices
-#' and tree objects, enabling integrated quantitative and structural insight
-#' into the modeled system.
+#' [`focalClade()`] defines a clade of interest by the most recent common
+#' ancestor of two species in a tree.  [`FocalCladeList()`] groups these
+#' objects, to highlight the clades in the plots.
 #'
 #' @name STB_data_model
 #' @md

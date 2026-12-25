@@ -7,117 +7,68 @@
 \alias{STB_data_model}
 \title{Core Data Objects and Their Relationships}
 \description{
-This manual describes the core data objects used throughout the STB
-framework, their expected structure, and the relationships that govern how
-data flow through the analytical pipeline.
-
-The STB data model is intentionally declarative: YAML inputs define intent
-and configuration, while derived objects capture computational structure.
-This separation supports reproducibility, extensibility, and method
-substitution without altering conceptual semantics.
+The data objects used in this package, in the order in which an analysis
+creates them, and the functions that make and annotate them.
 }
 \details{
 STB Data Model: Core Objects and Relationships
-\subsection{Model Overview}{
+\subsection{YAML files}{
 
-The STB data model is organized into three conceptual layers:
-\enumerate{
-\item \strong{YAML input specifications}
-\item \strong{Derived core data objects}
-\item \strong{Summary and reporting outputs}
+The input is one YAML file per alignment, named \verb{<target>___<query>.yaml}
+after the two genomes, and produced by the pipeline
+\url{https://github.com/oist/plessy_nf_GenomicBreaks/}.  It contains numeric
+statistics, such as the length of the alignment, the percent identity or
+the strand randomisation index.  List the files with \code{\link[=resultFiles]{resultFiles()}}.
 }
 
-These layers are loosely coupled: YAML inputs remain immutable, while
-downstream objects may be recomputed or replaced as analytical strategies
-evolve.
-}
+\subsection{Results tables (\code{pairwise_data})}{
 
-\subsection{YAML Inputs}{
-
-All analyses begin from one or more YAML input files defining data sources,
-metadata, and processing parameters. Each YAML input is expected to contain
-the following high‑level fields:
+\code{\link[=formatStats]{formatStats()}} reads the YAML files into a data frame with one row per
+pair of genomes and one column per statistic.  The row names are the names
+of the pairs, and the columns \code{species1} and \code{species2} are their \emph{target}
+and \emph{query} genomes.  In all-versus-all comparisons each pair is present
+twice, with exchanged roles; \code{\link[=averageResults]{averageResults()}} averages them.  Other
+functions add columns:
 \itemize{
-\item \strong{\code{InputType}}
-A scalar character value indicating the semantic role of the input
-(e.g. configuration, experimental data, reference data).
-\item \strong{\code{Metadata}}
-A named list describing dataset provenance, such as collection date,
-source, experimental context, or versioning information.
-\item \strong{\code{Parameters}}
-A named list of parameters controlling downstream processing, including
-algorithmic choices, distance metrics, and thresholds.
+\item \code{\link[=recordAncestor]{recordAncestor()}} adds \code{MRCA}, the ID of the node of the most recent
+common ancestor of the pair in a tree (see below).
+\item \code{\link[=recordClades]{recordClades()}} adds \code{focalClade} and \code{focalColor}.
+\item \code{\link[=combineBranches]{combineBranches()}} concatenates the tables of clades that were
+aligned separately, and adds \code{Branch}.
+}
 }
 
-YAML inputs are treated as declarative specifications and are not mutated
-during analysis.
+\subsection{Matrices (\code{pairwise_matrix})}{
+
+\code{\link[=makeMatrix]{makeMatrix()}} turns one statistic of a results table into a square
+matrix, where rows are \emph{target} genomes and columns are \emph{query} genomes.
 }
 
-\subsection{Core Data Objects}{
-\subsection{Distance Matrix}{
+\subsection{Trees (\code{species_tree} or \code{tree})}{
 
-A distance matrix represents pairwise distances between data points derived
-from YAML-defined inputs and parameters.
-
-\strong{Structure}
+\code{\link[=makeTidyTree]{makeTidyTree()}} clusters a symmetric matrix of distances into a tree, a
+\code{\link{stbTree}} object, which is a table with one row per node.  The tips are
+the species, and the internal nodes are their ancestors.
 \itemize{
-\item \strong{Rows} – Identifiers corresponding to individual data points
-\item \strong{Columns} – Pairwise distance values computed under a defined metric
-}
-
-Distance matrices form the quantitative substrate for clustering and
-hierarchical inference.
-}
-
-\subsection{Tree Objects}{
-
-Tree objects encode hierarchical relationships inferred from distance
-matrices, typically via clustering or agglomerative algorithms.
-
-\strong{Key components}
-\itemize{
-\item \strong{Nodes} – Leaves or internal nodes representing data points or clusters
-\item \strong{Edges} – Connections encoding hierarchical structure and ordering
-}
-
-Tree objects capture structure rather than raw measurements and are commonly
-used for traversal, annotation, and visualization.
-}
-
-}
-
-\subsection{Functions}{
-\subsection{\code{formatStats}}{
-
-The \code{formatStats} function produces standardized, human‑readable statistical
-summaries derived from core data objects.
-
-\strong{Conceptual flow}
-\enumerate{
-\item \strong{Input} – Raw statistics computed from distance matrices, tree objects,
-or both
-\item \strong{Processing} – Transformation and formatting into a consistent schema
-\item \strong{Output} – Structured summaries suitable for reporting or interpretation
+\item \code{\link[=makeValueTibble]{makeValueTibble()}} summarises a matrix on the internal nodes, by
+averaging the pairs that have the same most recent common ancestor.
+\item \code{\link[=makeTraitTibble]{makeTraitTibble()}} copies the traits of the species to the tips.
 }
 }
 
-}
+\subsection{Focal clades}{
 
-\subsection{Relationships Between Objects}{
-
-Distance matrices are derived directly from YAML inputs and serve as inputs
-to clustering procedures that generate tree objects. Statistical summaries
-returned by \code{formatStats} may draw on properties of both distance matrices
-and tree objects, enabling integrated quantitative and structural insight
-into the modeled system.
+\code{\link[=focalClade]{focalClade()}} defines a clade of interest by the most recent common
+ancestor of two species in a tree.  \code{\link[=FocalCladeList]{FocalCladeList()}} groups these
+objects, to highlight the clades in the plots.
 }
 }
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/brennern/ScrambledTreeBuilder}
-  \item \url{https://brennern.github.io/ScrambledTreeBuilder/}
-  \item Report bugs at \url{https://github.com/brennern/ScrambledTreeBuilder/issues}
+  \item \url{https://github.com/oist/ScrambledTreeBuilder}
+  \item \url{https://oist.github.io/ScrambledTreeBuilder/}
+  \item Report bugs at \url{https://github.com/oist/ScrambledTreeBuilder/issues}
 }
 
 }
