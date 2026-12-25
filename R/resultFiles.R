@@ -16,6 +16,7 @@
 #' identifiers to be used by the `formatStats()` function.
 #'
 #' @author Charles Plessy
+#' @author Priscila Biller
 #'
 #' @family Data load functions
 #'

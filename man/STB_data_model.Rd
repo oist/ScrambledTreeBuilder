@@ -129,6 +129,7 @@ Authors:
   \item Noa Brenner \email{brennern@hawaii.edu} (affiliation: Okinawa Institute of Science and Technology Graduate University)
   \item Charles Plessy \email{charles.plessy@oist.jp} (affiliation: Okinawa Institute of Science and Technology Graduate University)
   \item Anika Mittal \email{anika.mittal@oist.jp} (affiliation: Okinawa Institute of Science and Technology Graduate University)
+  \item Priscila Biller \email{pribiller@gmail.com}
 }
 
 Other contributors:

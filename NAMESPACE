@@ -13,6 +13,8 @@ export(eog)
 export(extractValues)
 export(focalClade)
 export(formatStats)
+export(getDivergenceTime)
+export(getTimeline)
 export(makeMatrix)
 export(makeTidyTree)
 export(makeTraitTibble)
@@ -97,26 +99,55 @@ importFrom(ggtree,
   geom_tippoint,
   ggtree
 )
-importFrom(grDevices,hcl.colors)
+importFrom(grDevices,
+  dev.off,
+  hcl.colors,
+  png
+)
+importFrom(graphics,
+  legend,
+  lines,
+  points
+)
+importFrom(httr,
+  GET,
+  content
+)
 importFrom(matrixStats,
   colAlls,
   rowAlls
 )
+importFrom(mgcv,
+  Predict.matrix,
+  gam,
+  mono.con,
+  pcls,
+  s,
+  smoothCon
+)
+importFrom(minpack.lm,nlsLM)
 importFrom(pheatmap,pheatmap)
 importFrom(plotly,ggplotly)
 importFrom(rlang,
   .data,
   .env
 )
+importFrom(scam,scam)
 importFrom(stats,
+  Gamma,
+  approx,
   as.dist,
   complete.cases,
+  deviance,
   hclust,
+  isoreg,
   loess,
   mad,
+  median,
   na.omit,
   predict,
   quantile,
+  runif,
   sd,
   setNames
 )
@@ -132,7 +163,11 @@ importFrom(tidytree,
 )
 importFrom(tools,file_path_sans_ext)
 importFrom(treeio,MRCA)
-importFrom(utils,read.delim)
+importFrom(utils,
+  combn,
+  read.csv,
+  read.delim
+)
 importFrom(yaml,
   read_yaml,
   yaml.load

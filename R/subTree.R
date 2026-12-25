@@ -26,7 +26,6 @@ NULL
 #' @family Focal clade functions
 #'
 #' @export
-
 subTree <- new_generic("subTree", c("tree_tibble", "node"))
 
 method(subTree, list(stbTree, class_numeric)) <- function(tree_tibble, node) {

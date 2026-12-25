@@ -35,5 +35,7 @@ Other Data load functions:
 }
 \author{
 Charles Plessy
+
+Priscila Biller
 }
 \concept{Data load functions}

@@ -18,7 +18,10 @@ Authors@R:
         person("Takahiro", "Fujita",  
                email = "takahiro-fujita@suntory.co.jp",
                role = c("ctb"),
-               comment = c(affiliation = "Suntory Global Innovation Center Limited"))
+               comment = c(affiliation = "Suntory Global Innovation Center Limited")),
+        person("Priscila", "Biller",
+               email = "pribiller@gmail.com",
+               role = c("aut"))
     )
 Description: Formats data from .yaml files, calculates information for each internal tree node, and plots phylogenetic trees.
 License: MIT + file LICENSE
@@ -56,7 +59,11 @@ Imports:
     tidytree,
     treeio,
     purrr,
-    yaml
+    yaml,
+    httr,
+    mgcv,
+    scam,
+    minpack.lm
 VignetteBuilder: knitr
 Collate: 
     'stbTree.R'
@@ -77,6 +84,7 @@ Collate:
     'eog.R'
     'extractValues.R'
     'formatStats.R'
+    'inferDivergenceTimes.R'
     'makeMatrix.R'
     'makeTidyTree.R'
     'makeTraitTibble.R'
@@ -88,7 +96,8 @@ Collate:
     'salvageSpecies.R'
     'subMatrix.R'
     'subsampleSpecies.R'
+    'timeTree.R'
     'treeHeatMap.R'
     'visualizeTree.R'
     'zzz.R'
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2
