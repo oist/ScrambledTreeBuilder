@@ -1,6 +1,6 @@
 Package: ScrambledTreeBuilder
 Title: Builds Phylogenetic Trees Showcasing Genome Scrambling in Species
-Version: 1.3.0
+Version: 2.0.0
 Authors@R: 
     c(
         person("Noa",     "Brenner", 
