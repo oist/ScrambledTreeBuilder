@@ -14,7 +14,7 @@
 #'
 #' @author Charles Plessy
 #'
-#' @importFrom dplyr across group_by summarise where
+#' @importFrom dplyr across any_of group_by summarise where
 #' @export
 #'
 #' @examples
@@ -25,12 +25,10 @@ averageResults <- function(pairwise_data) {
     group_by(.data$lab) |>
     summarise(
       across(
-        where(is.numeric),
+        where(is.numeric) & ! any_of("MRCA"),
         \(x) mean(x, na.rm = TRUE)
       ),
-      MRCA       = unique(.data$MRCA),
-      focalClade = unique(.data$focalClade),
-      focalColor = unique(.data$focalColor),
+      across(any_of(c("MRCA", "focalClade", "focalColor", "Branch")), unique),
       .groups = "drop"
   )
   p$species1 <-  sub('\n.*','', p$lab)

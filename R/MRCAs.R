@@ -17,7 +17,7 @@
 #' This function is run directly by [`MRCA_2D_plot`], therefore it is not
 #' exported anymore.
 #'
-#' @importFrom dplyr group_by summarize sym ungroup filter transmute slice_max left_join mutate
+#' @importFrom dplyr group_by summarize sym filter transmute slice_max left_join mutate
 #' @importFrom tidyselect all_of
 #' @importFrom tibble tibble
 
@@ -26,19 +26,24 @@ MRCAs <- function(pairwise_data, clades = NULL, x = "percent_difference_local", 
   # TODO: Use stbPairwiseData S7 class for validation (see issue #XXX)
   stopifnot("MRCA" %in% names(pairwise_data))
 
+  # Data out of the focal clades is labelled "Other", or with the name of its
+  # Branch in the tables made by combineBranches().
+  if (! "Branch" %in% names(pairwise_data)) pairwise_data$Branch <- "Other"
+
   tb <- pairwise_data |>
-    group_by(.data$MRCA) |>
+    group_by(.data$Branch, .data$MRCA) |>
     summarize(
       x    = center(     !!sym(x), na.rm = TRUE),
       y    = center(     !!sym(y), na.rm = TRUE),
       xerr = dispersion( !!sym(x), na.rm = TRUE),
       yerr = dispersion( !!sym(y), na.rm = TRUE),
-      n = length(.data$MRCA)
-    ) |>
-    ungroup()
+      n = length(.data$MRCA),
+      .groups = "drop"
+    )
 
-  tb$clade <- "Other"
-  tb$color <- NA
+  tb$clade  <- tb$Branch
+  tb$Branch <- NULL
+  tb$color  <- NA
   if (! is.null(clades)) {
     for (clade in clades) {
       tb$clade[tb$MRCA %in% clade@nodeList] <- sub(" .*", "", clade@displayName)
@@ -79,6 +84,13 @@ MRCAs <- function(pairwise_data, clades = NULL, x = "percent_difference_local", 
 
   tb <- tb[tb$MRCA != 0,]
 
+  # Tables that did not go through recordClades() do not have these columns.
+  if (! "focalClade" %in% names(pairwise_data)) {
+    pairwise_data$focalClade <- NA
+    pairwise_data$focalColor <- NA
+  }
+  pairwise_data$focalClade <- ifelse(is.na(pairwise_data$focalClade), pairwise_data$Branch, pairwise_data$focalClade)
+
   pairs <- tibble(
     MRCA  = pairwise_data$MRCA,
     x     = pairwise_data[[x]],
@@ -95,7 +107,6 @@ MRCAs <- function(pairwise_data, clades = NULL, x = "percent_difference_local", 
       "<br>Clade: ", pairwise_data$focalClade),
     type  = "Pair"
   )
-  pairs[is.na(pairs$clade), "clade"] <- "Other"
 
   rbind(tb, pairs)
 }
@@ -159,13 +170,15 @@ MRCA_2D_plot <- function(pairwise_data, clades = NULL, x = "percent_difference_l
     dplyr::group_by(.data$clade) |>
     dplyr::summarize(
       clade = unique(.data$clade),
-      color = unique(.data$color),
+      color = stats::na.omit(.data$color)[1],
       .groups = "drop"
     )
   colors <- colors.tb$color
   names(colors) <- colors.tb$clade
   colors <- stats::na.omit(colors)
-  p <- p + scale_color_manual(values = colors)
+  # Without focal clades the points are grey, unless they are from several Branches.
+  if (identical(colors.tb$clade, "Other")) colors <- c(Other = "grey50")
+  if (length(colors)) p <- p + scale_color_manual(values = colors)
 
   ## Error bars ONLY for MRCAs
   if (isTRUE(errorbars)) {

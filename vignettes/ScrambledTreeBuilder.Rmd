@@ -304,6 +304,9 @@ exDataFrameSym <- averageResults(exDataFrame)
 MRCA_2D_plot(exDataFrameSym, clades)
 ```
 
+Clades that were aligned separately can be plotted together, after combining
+their annotated tables with `combineBranches()`.
+
 In ellipse plots, all the pairs of species are displayed and grouped by MRCA.
 These groups are colored by focal clades.
 

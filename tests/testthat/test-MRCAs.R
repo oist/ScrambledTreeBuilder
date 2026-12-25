@@ -34,6 +34,13 @@ test_that("MRCAs() works without focal clades", {
   expect_true(all(tb$clade[tb$type == "MRCA"] == "Other"))
 })
 
+test_that("MRCA_2D_plot() works on tables without focal clade columns", {
+  p <- formatStats(halo_files()) |> recordAncestor(Halo_Tree) |> MRCA_2D_plot()
+  expect_equal(nrow(p$data), 35)
+  expect_true(all(p$data$clade == "Other"))
+  expect_equal(unique(ggplot2::layer_data(p)$colour), "grey50")
+})
+
 test_that("MRCAs() uses the requested statistics and summary functions", {
   tb <- ScrambledTreeBuilder:::MRCAs(Halo_DF, x = "percent_difference_global",
                                      y = "percent_aligned", center = median)

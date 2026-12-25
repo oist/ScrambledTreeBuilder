@@ -7,6 +7,7 @@ export(averageResults)
 export(childSpecies)
 export(cladeBars)
 export(cladeENRtable)
+export(combineBranches)
 export(computeENR)
 export(ellipsePlot)
 export(eog)
@@ -45,7 +46,9 @@ importFrom(ape,
 )
 importFrom(dplyr,
   across,
+  any_of,
   arrange,
+  bind_rows,
   case_when,
   desc,
   filter,
@@ -59,7 +62,6 @@ importFrom(dplyr,
   summarize,
   sym,
   transmute,
-  ungroup,
   where
 )
 importFrom(ggforce,geom_mark_ellipse)

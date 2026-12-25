@@ -13,6 +13,5 @@ test_that("averageResults() averages both orientations of each pair", {
 })
 
 test_that("averageResults() works on formatStats() output", {
-  skip("Known bug: averageResults() requires the MRCA, focalClade and focalColor columns.")
   expect_equal(nrow(averageResults(formatStats(halo_files()))), 15)
 })

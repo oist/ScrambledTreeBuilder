@@ -77,6 +77,7 @@ Collate:
     'bootstrapTree.R'
     'childSpecies.R'
     'cladeBars.R'
+    'combineBranches.R'
     'data_model.R'
     'ellipsePlot.R'
     'enr.R'
