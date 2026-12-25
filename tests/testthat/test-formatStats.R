@@ -62,3 +62,26 @@ test_that("formatStats() drops self-comparisons", {
   names(f)[2] <- "A___A"
   expect_equal(rownames(formatStats(f)), names(f)[1])
 })
+
+test_that("formatStats() matches the fields by name", {
+  stats <- yaml::yaml.load(yaml::read_yaml(halo_files()[1]))
+  dir <- withr::local_tempdir()
+  f <- c(A___B = write_stats_yaml(stats,      file.path(dir, "A___B.yaml")),
+         A___C = write_stats_yaml(rev(stats), file.path(dir, "A___C.yaml")))
+  df  <- formatStats(f)
+  num <- vapply(df, is.numeric, NA)
+  expect_equal(unlist(df["A___C", num]), unlist(df["A___B", num]))
+  expect_equal(df["A___C", "index_synteny_target"], stats$index_synteny_target)
+})
+
+test_that("formatStats() stops when the files have different fields", {
+  stats <- yaml::yaml.load(yaml::read_yaml(halo_files()[1]))
+  dir <- withr::local_tempdir()
+  other <- stats
+  names(other)[1] <- "other"
+  f <- c(A___B = write_stats_yaml(stats,     file.path(dir, "A___B.yaml")),
+         A___C = write_stats_yaml(other,     file.path(dir, "A___C.yaml")),
+         A___D = write_stats_yaml(stats[-1], file.path(dir, "A___D.yaml")))
+  expect_error(formatStats(f), "2 YAML files do not have the same fields.*A___C.yaml")
+  expect_equal(nrow(formatStats(f[1])), 1)
+})

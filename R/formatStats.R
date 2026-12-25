@@ -5,7 +5,7 @@
 #'
 #' The format of the YAML files changed over time and this function has some
 #' commands that aim at supporting legacy formats, converting column names,
-#' etc.
+#' etc.  All the files must have the same fields, and numeric values only.
 #'
 #' @param files A named character vector of paths to YAML files.  The names will
 #'        become the row names of the output data frame. Compressed files are
@@ -31,7 +31,13 @@
 #' exDataFrame[1:10,1:6]
 
 formatStats <- function(files) {
-  DF <- sapply(files, \(file) unlist(yaml.load(read_yaml(file)))) |> t() |> as.data.frame()
+  stats  <- lapply(files, \(file) unlist(yaml.load(read_yaml(file))))
+  fields <- names(stats[[1]])
+  differ <- ! vapply(stats, \(x) setequal(names(x), fields), NA)
+  if (any(differ))
+    stop(sum(differ), " YAML files do not have the same fields as the first one, for example ", files[differ][1])
+  # Matrices are much faster to build than data frames.  Fields are matched by name.
+  DF <- do.call(rbind, lapply(stats, \(x) x[fields])) |> as.data.frame()
   DF$species1 <- strsplit(rownames(DF), "___") |> lapply(\(.) .[1]) |> unlist()
   DF$species2 <- strsplit(rownames(DF), "___") |> lapply(\(.) .[2]) |> unlist()
   DF <- DF[DF$species1 != DF$species2,]
