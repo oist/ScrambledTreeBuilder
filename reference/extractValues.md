@@ -5,7 +5,7 @@ Extract values from a matrix.
 ## Usage
 
 ``` r
-extractValues(node, your_tibble, your_matrix, fun = mean)
+extractValues(node, your_tibble, pairwise_matrix, fun = mean)
 ```
 
 ## Arguments
@@ -18,7 +18,7 @@ extractValues(node, your_tibble, your_matrix, fun = mean)
 
   Tibble data developed from tree.
 
-- your_matrix:
+- pairwise_matrix:
 
   Matrix containing species data.
 
@@ -35,15 +35,17 @@ etc.)
 ## See also
 
 Other Functions for trees:
-[`childSpecies()`](https://brennern.github.io/ScrambledTreeBuilder/reference/childSpecies.md),
-[`recordAncestor()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
-[`subMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subMatrix.md)
+[`ancestralStates()`](https://oist.github.io/ScrambledTreeBuilder/reference/ancestralStates.md),
+[`childSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/childSpecies.md),
+[`makeTraitTibble()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTraitTibble.md),
+[`recordAncestor()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
+[`salvageSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/salvageSpecies.md),
+[`subMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
+[`subsampleSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/subsampleSpecies.md)
 
 ## Examples
 
 ``` r
-unique(Halo_Tree$parent) |> sort() |>
-  purrr::set_names() |> sapply(extractValues, Halo_Tree, Halo_PercentDiff)
-#>        7        8        9       10       11 
-#> 31.44680 19.77441 27.77575 24.60471 21.18801 
+# Average percent difference between the two branches of node 7.
+extractValues(7, Halo_Tree, Halo_PercentDiff)
 ```

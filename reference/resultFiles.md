@@ -25,7 +25,7 @@ resultFiles(dir, remove = "removedAssemblies.txt")
 
 A character vector where elements are file paths and names are
 identifiers to be used by the
-[`formatStats()`](https://brennern.github.io/ScrambledTreeBuilder/reference/formatStats.md)
+[`formatStats()`](https://oist.github.io/ScrambledTreeBuilder/reference/formatStats.md)
 function.
 
 ## Note
@@ -37,11 +37,14 @@ exist.
 ## See also
 
 Other Data load functions:
-[`formatStats()`](https://brennern.github.io/ScrambledTreeBuilder/reference/formatStats.md)
+[`combineBranches()`](https://oist.github.io/ScrambledTreeBuilder/reference/combineBranches.md),
+[`formatStats()`](https://oist.github.io/ScrambledTreeBuilder/reference/formatStats.md)
 
 ## Author
 
 Charles Plessy
+
+Priscila Biller
 
 ## Examples
 

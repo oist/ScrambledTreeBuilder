@@ -7,7 +7,7 @@ are present in the subtree starting at a given node.
 ## Usage
 
 ``` r
-subMatrix(tree, m, clade = NULL, simplify.names = FALSE)
+subMatrix(tree, pairwise_matrix, clade = NULL, simplify.names = FALSE)
 ```
 
 ## Arguments
@@ -15,18 +15,18 @@ subMatrix(tree, m, clade = NULL, simplify.names = FALSE)
 - tree:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object.
 
-- m:
+- pairwise_matrix:
 
   A matrix, typically the output of
-  [`makeMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/makeMatrix.md).
+  [`makeMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeMatrix.md).
 
 - clade:
 
   A
-  [`FocalClade`](https://brennern.github.io/ScrambledTreeBuilder/reference/focalClade.md)
+  [`FocalClade`](https://oist.github.io/ScrambledTreeBuilder/reference/focalClade.md)
   object or the ID number of the node to base the subtree. The default
   is `NULL` in case the input tree is already a subtree (see examples).
 
@@ -36,22 +36,27 @@ subMatrix(tree, m, clade = NULL, simplify.names = FALSE)
 
 ## Value
 
-A subset of the `m` matrix.
+A subset of the `pairwise_matrix` matrix.
 
 ## See also
 
 Other Functions for trees:
-[`childSpecies()`](https://brennern.github.io/ScrambledTreeBuilder/reference/childSpecies.md),
-[`extractValues()`](https://brennern.github.io/ScrambledTreeBuilder/reference/extractValues.md),
-[`recordAncestor()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordAncestor.md)
+[`ancestralStates()`](https://oist.github.io/ScrambledTreeBuilder/reference/ancestralStates.md),
+[`childSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/childSpecies.md),
+[`extractValues()`](https://oist.github.io/ScrambledTreeBuilder/reference/extractValues.md),
+[`makeTraitTibble()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTraitTibble.md),
+[`recordAncestor()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
+[`salvageSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/salvageSpecies.md),
+[`subsampleSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/subsampleSpecies.md)
 
 Other Focal clade functions:
-[`eog()`](https://brennern.github.io/ScrambledTreeBuilder/reference/eog.md),
-[`focalClade()`](https://brennern.github.io/ScrambledTreeBuilder/reference/focalClade.md),
-[`recordAncestor()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
-[`recordClades()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordClades.md),
-[`subTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subTree.md),
-[`visualizeTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
+[`cladeBars()`](https://oist.github.io/ScrambledTreeBuilder/reference/cladeBars.md),
+[`eog()`](https://oist.github.io/ScrambledTreeBuilder/reference/eog.md),
+[`focalClade()`](https://oist.github.io/ScrambledTreeBuilder/reference/focalClade.md),
+[`recordAncestor()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
+[`recordClades()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordClades.md),
+[`subTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/subTree.md),
+[`visualizeTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
 
 ## Author
 

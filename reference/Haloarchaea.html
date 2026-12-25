@@ -9,7 +9,7 @@ demonstration purposes."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">ScrambledTreeBuilder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -22,7 +22,7 @@ demonstration purposes."></head><body>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/brennern/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/oist/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -32,7 +32,7 @@ demonstration purposes."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Example Haloarchaea data objects</h1>
-      <small class="dont-index">Source: <a href="https://github.com/brennern/ScrambledTreeBuilder/blob/master/R/Haloarchaea.R" class="external-link"><code>R/Haloarchaea.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/oist/ScrambledTreeBuilder/blob/master/R/Haloarchaea.R" class="external-link"><code>R/Haloarchaea.R</code></a></small>
       <div class="d-none name"><code>Haloarchaea.Rd</code></div>
     </div>
 
@@ -49,8 +49,12 @@ of Haloarchaea genome comparisons, <code>Halo_PercentDiff</code> is a <code>matr
 pairwise nucleotide percent differences, <code>Halo_Tree</code> a <code>tbl_tree</code> object
 computed from this matrix, in which percent difference and scrambling
 index averages were projected on the internal nodes representing most
-recent common ancestors. Finallly <code>Halo_FocalClades</code> is a <code>FocalCladeList</code>
-object highlighting the <code>Halobacterium</code> and <code>Haloferax</code> genuses.</p>
+recent common ancestors. <code>Halo_FocalClades</code> is a <code>FocalCladeList</code>
+object highlighting the <code>Halobacterium</code> and <code>Haloferax</code> genuses.  Finally,
+<code>Halo_Taxons</code> is a taxon table with one row per species and a made-up
+<code>Toy_trait</code> column of small integers, to illustrate how species traits,
+such as chromosome numbers, are plotted with <code><a href="makeTraitTibble.html">makeTraitTibble()</a></code> and
+<code><a href="visualizeTree.html">visualizeTree()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -7355,68 +7359,37 @@ by a beta version of the <a href="https://nf-co.re/pairgenomealign" class="exter
 <span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_salinarum     Salarchaeum_japonicum\nHalobacterium_salinarum</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Haloferax_mediterranei       Salarchaeum_japonicum\nHaloferax_mediterranei</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Haloferax_volcanii               Salarchaeum_japonicum\nHaloferax_volcanii</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                   MRCA          focalClade</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Halobacterium_noricense    11 Halobacterium genus</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Halobacterium_salinarum    10 Halobacterium genus</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Haloferax_mediterranei      7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Haloferax_volcanii          7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Salarchaeum_japonicum       9                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Halobacterium_litoreum    11 Halobacterium genus</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Halobacterium_salinarum   10 Halobacterium genus</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Haloferax_mediterranei     7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Haloferax_volcanii         7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Salarchaeum_japonicum      9                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Halobacterium_litoreum    10 Halobacterium genus</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Halobacterium_noricense   10 Halobacterium genus</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Haloferax_mediterranei     7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Haloferax_volcanii         7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Salarchaeum_japonicum      9                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_litoreum      7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_noricense     7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_salinarum     7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Haloferax_volcanii          8     Haloferax genus</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Salarchaeum_japonicum       7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_litoreum          7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_noricense         7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_salinarum         7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Haloferax_mediterranei          8     Haloferax genus</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Salarchaeum_japonicum           7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_litoreum       9                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_noricense      9                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_salinarum      9                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Haloferax_mediterranei       7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Haloferax_volcanii           7                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                   focalColor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Halobacterium_noricense        blue</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Halobacterium_salinarum        blue</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Haloferax_mediterranei         &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Haloferax_volcanii             &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Salarchaeum_japonicum          &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Halobacterium_litoreum        blue</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Halobacterium_salinarum       blue</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Haloferax_mediterranei        &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Haloferax_volcanii            &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Salarchaeum_japonicum         &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Halobacterium_litoreum        blue</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Halobacterium_noricense       blue</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Haloferax_mediterranei        &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Haloferax_volcanii            &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Salarchaeum_japonicum         &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_litoreum         &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_noricense        &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_salinarum        &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Haloferax_volcanii           green3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Salarchaeum_japonicum          &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_litoreum             &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_noricense            &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_salinarum            &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Haloferax_mediterranei           green3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Salarchaeum_japonicum              &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_litoreum          &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_noricense         &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_salinarum         &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Haloferax_mediterranei          &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Haloferax_volcanii              &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                   MRCA    focalClade focalColor</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Halobacterium_noricense    11 Halobacterium       blue</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Halobacterium_salinarum    10 Halobacterium       blue</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Haloferax_mediterranei      7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Haloferax_volcanii          7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum___Salarchaeum_japonicum       9          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Halobacterium_litoreum    11 Halobacterium       blue</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Halobacterium_salinarum   10 Halobacterium       blue</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Haloferax_mediterranei     7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Haloferax_volcanii         7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense___Salarchaeum_japonicum      9          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Halobacterium_litoreum    10 Halobacterium       blue</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Halobacterium_noricense   10 Halobacterium       blue</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Haloferax_mediterranei     7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Haloferax_volcanii         7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum___Salarchaeum_japonicum      9          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_litoreum      7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_noricense     7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Halobacterium_salinarum     7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Haloferax_volcanii          8     Haloferax     green3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei___Salarchaeum_japonicum       7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_litoreum          7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_noricense         7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Halobacterium_salinarum         7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Haloferax_mediterranei          8     Haloferax     green3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii___Salarchaeum_japonicum           7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_litoreum       9          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_noricense      9          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Halobacterium_salinarum      9          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Haloferax_mediterranei       7          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum___Haloferax_volcanii           7          &lt;NA&gt;       &lt;NA&gt;</span>
 <span class="r-in"><span><span class="va">Halo_PercentDiff</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                         Halobacterium_litoreum Halobacterium_noricense</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum                 0.00000                21.18801</span>
@@ -7460,8 +7433,16 @@ by a beta version of the <a href="https://nf-co.re/pairgenomealign" class="exter
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span>     10    11          1.70 <span style="color: #BB0000;">NA</span>                  FALSE  5.5                21.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: Scrambling_index &lt;dbl&gt;</span></span>
 <span class="r-in"><span><span class="va">Halo_FocalClades</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium genus, node ID: 10, number of genomes: 3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax genus, node ID: 8, number of genomes: 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium, node ID: 10, number of genomes: 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax, node ID: 8, number of genomes: 2</span>
+<span class="r-in"><span><span class="va">Halo_Taxons</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                         Toy_trait</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_litoreum          4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_noricense         3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Halobacterium_salinarum         3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_mediterranei          2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Haloferax_volcanii              2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Salarchaeum_japonicum           5</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

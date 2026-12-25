@@ -7,25 +7,25 @@ need to be related.
 ## Usage
 
 ``` r
-treeHeatMap(mat, tree = NULL, clades = NULL, ...)
+treeHeatMap(pairwise_matrix, tree = NULL, clades = NULL, ...)
 ```
 
 ## Arguments
 
-- mat:
+- pairwise_matrix:
 
   a matrix with numerical values.
 
 - tree:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object.
 
 - clades:
 
   A
-  [`FocalCladeList`](https://brennern.github.io/ScrambledTreeBuilder/reference/FocalCladeList.md)
+  [`FocalCladeList`](https://oist.github.io/ScrambledTreeBuilder/reference/FocalCladeList.md)
   object.
 
 - ...:
@@ -40,9 +40,11 @@ A `pheatmap` object.
 ## See also
 
 Other Plotting functions:
-[`MRCA_2D_plot()`](https://brennern.github.io/ScrambledTreeBuilder/reference/MRCA_2D_plot.md),
-[`ellipsePlot()`](https://brennern.github.io/ScrambledTreeBuilder/reference/ellipsePlot.md),
-[`visualizeTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
+[`MRCA_2D_plot()`](https://oist.github.io/ScrambledTreeBuilder/reference/MRCA_2D_plot.md),
+[`cladeBars()`](https://oist.github.io/ScrambledTreeBuilder/reference/cladeBars.md),
+[`ellipsePlot()`](https://oist.github.io/ScrambledTreeBuilder/reference/ellipsePlot.md),
+[`plotSubsample()`](https://oist.github.io/ScrambledTreeBuilder/reference/plotSubsample.md),
+[`visualizeTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
 
 ## Author
 

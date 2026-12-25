@@ -9,10 +9,10 @@ focal clade.
 ``` r
 ellipsePlot(
   df,
-  dim1 = "percent_difference_local",
-  dim2 = "index_avg_strandDiscord",
-  xlim = c(0, max(df[[dim1]])),
-  ylim = c(0, max(df[[dim2]]))
+  x = "percent_difference_local",
+  y = "index_avg_strandDiscord",
+  xlim = c(0, max(df[[x]])),
+  ylim = c(0, max(df[[y]]))
 )
 ```
 
@@ -20,10 +20,10 @@ ellipsePlot(
 
 - df:
 
-  A data frame produced by
-  [`MRCAs`](https://brennern.github.io/ScrambledTreeBuilder/reference/MRCAs.md).
+  A data frame containing the `MRCA`, `focalClade` and `focalColor`
+  information.
 
-- dim1, dim2:
+- x, y:
 
   the name of the pairwise statistics to summarise.
 
@@ -34,9 +34,11 @@ ellipsePlot(
 ## See also
 
 Other Plotting functions:
-[`MRCA_2D_plot()`](https://brennern.github.io/ScrambledTreeBuilder/reference/MRCA_2D_plot.md),
-[`treeHeatMap()`](https://brennern.github.io/ScrambledTreeBuilder/reference/treeHeatMap.md),
-[`visualizeTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
+[`MRCA_2D_plot()`](https://oist.github.io/ScrambledTreeBuilder/reference/MRCA_2D_plot.md),
+[`cladeBars()`](https://oist.github.io/ScrambledTreeBuilder/reference/cladeBars.md),
+[`plotSubsample()`](https://oist.github.io/ScrambledTreeBuilder/reference/plotSubsample.md),
+[`treeHeatMap()`](https://oist.github.io/ScrambledTreeBuilder/reference/treeHeatMap.md),
+[`visualizeTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
 
 ## Author
 

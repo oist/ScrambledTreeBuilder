@@ -9,7 +9,7 @@ the node ID of the most recent common ancestor in that tree for each row."></hea
 
     <a class="navbar-brand me-2" href="../index.html">ScrambledTreeBuilder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -22,7 +22,7 @@ the node ID of the most recent common ancestor in that tree for each row."></hea
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/brennern/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/oist/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -32,7 +32,7 @@ the node ID of the most recent common ancestor in that tree for each row."></hea
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Record ancestor node ID of a pair</h1>
-      <small class="dont-index">Source: <a href="https://github.com/brennern/ScrambledTreeBuilder/blob/master/R/recordAncestor.R" class="external-link"><code>R/recordAncestor.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/oist/ScrambledTreeBuilder/blob/master/R/recordAncestor.R" class="external-link"><code>R/recordAncestor.R</code></a></small>
       <div class="d-none name"><code>recordAncestor.Rd</code></div>
     </div>
 
@@ -43,14 +43,14 @@ the node ID of the most recent common ancestor in that tree for each row.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">recordAncestor</span><span class="op">(</span><span class="va">df</span>, <span class="va">tree</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">recordAncestor</span><span class="op">(</span><span class="va">pairwise_data</span>, <span class="va">tree</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
+<dl><dt id="arg-pairwise-data">pairwise_data<a class="anchor" aria-label="anchor" href="#arg-pairwise-data"></a></dt>
 <dd><p>A results data frame created with the <code><a href="extractValues.html">extractValues()</a></code> function</p></dd>
 
 
@@ -60,15 +60,20 @@ the node ID of the most recent common ancestor in that tree for each row.</p>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>The <code>df</code> data frame with a new <code>MRCA</code> column.</p>
+    <p>The <code>pairwise_data</code> data frame with a new <code>MRCA</code> column.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other Functions for trees:
+<code><a href="ancestralStates.html">ancestralStates()</a></code>,
 <code><a href="childSpecies.html">childSpecies()</a></code>,
 <code><a href="extractValues.html">extractValues()</a></code>,
-<code><a href="subMatrix.html">subMatrix()</a></code></p>
+<code><a href="makeTraitTibble.html">makeTraitTibble()</a></code>,
+<code><a href="salvageSpecies.html">salvageSpecies()</a></code>,
+<code><a href="subMatrix.html">subMatrix()</a></code>,
+<code><a href="subsampleSpecies.html">subsampleSpecies()</a></code></p>
 <p>Other Focal clade functions:
+<code><a href="cladeBars.html">cladeBars()</a></code>,
 <code><a href="eog.html">eog()</a></code>,
 <code><a href="focalClade.html">focalClade()</a></code>,
 <code><a href="recordClades.html">recordClades()</a></code>,

@@ -13,7 +13,7 @@ childSpecies(tree, node)
 - tree:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object.
 
 - node:
@@ -27,9 +27,13 @@ A list of the label names on the left and right branch of the tree.
 ## See also
 
 Other Functions for trees:
-[`extractValues()`](https://brennern.github.io/ScrambledTreeBuilder/reference/extractValues.md),
-[`recordAncestor()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
-[`subMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subMatrix.md)
+[`ancestralStates()`](https://oist.github.io/ScrambledTreeBuilder/reference/ancestralStates.md),
+[`extractValues()`](https://oist.github.io/ScrambledTreeBuilder/reference/extractValues.md),
+[`makeTraitTibble()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTraitTibble.md),
+[`recordAncestor()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
+[`salvageSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/salvageSpecies.md),
+[`subMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
+[`subsampleSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/subsampleSpecies.md)
 
 ## Author
 

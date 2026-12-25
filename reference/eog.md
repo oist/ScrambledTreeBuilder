@@ -14,7 +14,7 @@ eog(tree, node, target = NULL)
 - tree:
 
   A tree created with the
-  [`makeTidyTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/makeTidyTree.md)
+  [`makeTidyTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTidyTree.md)
   function.
 
 - node:
@@ -29,12 +29,13 @@ eog(tree, node, target = NULL)
 ## See also
 
 Other Focal clade functions:
-[`focalClade()`](https://brennern.github.io/ScrambledTreeBuilder/reference/focalClade.md),
-[`recordAncestor()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
-[`recordClades()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordClades.md),
-[`subMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
-[`subTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subTree.md),
-[`visualizeTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
+[`cladeBars()`](https://oist.github.io/ScrambledTreeBuilder/reference/cladeBars.md),
+[`focalClade()`](https://oist.github.io/ScrambledTreeBuilder/reference/focalClade.md),
+[`recordAncestor()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
+[`recordClades()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordClades.md),
+[`subMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
+[`subTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/subTree.md),
+[`visualizeTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
 
 ## Author
 

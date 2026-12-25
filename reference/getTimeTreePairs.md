@@ -21,7 +21,7 @@ getTimeTreePairs(nodes, tree, ncbi_ids_timetree)
 - tree:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object.
 
 - ncbi_ids_timetree:

@@ -11,7 +11,7 @@ to all the matrix values that relate pairs through the same node."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">ScrambledTreeBuilder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,7 +24,7 @@ to all the matrix values that relate pairs through the same node."></head><body>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/brennern/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/oist/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -34,7 +34,7 @@ to all the matrix values that relate pairs through the same node."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Project a matrix onto a tree</h1>
-      <small class="dont-index">Source: <a href="https://github.com/brennern/ScrambledTreeBuilder/blob/master/R/makeValueTibble.R" class="external-link"><code>R/makeValueTibble.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/oist/ScrambledTreeBuilder/blob/master/R/makeValueTibble.R" class="external-link"><code>R/makeValueTibble.R</code></a></small>
       <div class="d-none name"><code>makeValueTibble.Rd</code></div>
     </div>
 
@@ -46,7 +46,12 @@ to all the matrix values that relate pairs through the same node.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">makeValueTibble</span><span class="op">(</span><span class="va">your_tibble</span>, your_matrix <span class="op">=</span> <span class="cn">NULL</span>, fun <span class="op">=</span> <span class="va">mean</span>, colname <span class="op">=</span> <span class="st">"value"</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">makeValueTibble</span><span class="op">(</span></span>
+<span>  <span class="va">your_tibble</span>,</span>
+<span>  pairwise_matrix <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  fun <span class="op">=</span> <span class="va">mean</span>,</span>
+<span>  colname <span class="op">=</span> <span class="st">"value"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -54,10 +59,10 @@ to all the matrix values that relate pairs through the same node.</p>
 
 
 <dl><dt id="arg-your-tibble">your_tibble<a class="anchor" aria-label="anchor" href="#arg-your-tibble"></a></dt>
-<dd><p>A <code><a href="ConvenientTblTree.html">ConvenientTblTree</a></code> object.</p></dd>
+<dd><p>A <code><a href="stbTree.html">stbTree</a></code> object.</p></dd>
 
 
-<dt id="arg-your-matrix">your_matrix<a class="anchor" aria-label="anchor" href="#arg-your-matrix"></a></dt>
+<dt id="arg-pairwise-matrix">pairwise_matrix<a class="anchor" aria-label="anchor" href="#arg-pairwise-matrix"></a></dt>
 <dd><p>Matrix containing values to summarise in the tibble.</p></dd>
 
 
@@ -72,8 +77,8 @@ to all the matrix values that relate pairs through the same node.</p>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The <code>your_tibble</code> object in which a new <code>colname</code> column was added
-where the <code>your_matrix</code> values summarised on the tree with the <code>fun</code>
-function, or the original <code>your_tibble</code> object if the <code>your_matrix</code> argument
+where the <code>pairwise_matrix</code> values summarised on the tree with the <code>fun</code>
+function, or the original <code>your_tibble</code> object if the <code>pairwise_matrix</code> argument
 was NULL</p>
     </div>
     <div class="section level2">

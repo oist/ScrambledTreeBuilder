@@ -19,7 +19,7 @@ inferDivTimesFromExtrapolation(
 - pathToRoot:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object containing all nodes along the path from a tip to the root of
   the tree.
 
@@ -51,7 +51,7 @@ A named list with the following: 1. `models`: a named list of the models
 actually used to extrapolate the data from TimeTree. A model passed via
 the input parameter `models` is omitted if there is insufficient data to
 use it. `NULL` is returned if no model was used. 2. `path`: the
-[`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+[`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
 object received as input with divergence-time estimates assigned to
 ancestral nodes that lacked them. 3. `known`: nodes used as the basis
 for inference. 4. `unknown`: nodes whose divergence times were inferred.

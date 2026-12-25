@@ -8,7 +8,12 @@ node.
 ## Usage
 
 ``` r
-makeValueTibble(your_tibble, your_matrix = NULL, fun = mean, colname = "value")
+makeValueTibble(
+  your_tibble,
+  pairwise_matrix = NULL,
+  fun = mean,
+  colname = "value"
+)
 ```
 
 ## Arguments
@@ -16,10 +21,10 @@ makeValueTibble(your_tibble, your_matrix = NULL, fun = mean, colname = "value")
 - your_tibble:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object.
 
-- your_matrix:
+- pairwise_matrix:
 
   Matrix containing values to summarise in the tibble.
 
@@ -34,9 +39,9 @@ makeValueTibble(your_tibble, your_matrix = NULL, fun = mean, colname = "value")
 ## Value
 
 The `your_tibble` object in which a new `colname` column was added where
-the `your_matrix` values summarised on the tree with the `fun` function,
-or the original `your_tibble` object if the `your_matrix` argument was
-NULL
+the `pairwise_matrix` values summarised on the tree with the `fun`
+function, or the original `your_tibble` object if the `pairwise_matrix`
+argument was NULL
 
 ## Author
 

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ScrambledTreeBuilder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/brennern/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/oist/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -53,7 +53,7 @@
       <h1>ScrambledTreeBuilder</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/brennern/ScrambledTreeBuilder/blob/master/vignettes/ScrambledTreeBuilder.Rmd" class="external-link"><code>vignettes/ScrambledTreeBuilder.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/oist/ScrambledTreeBuilder/blob/master/vignettes/ScrambledTreeBuilder.Rmd" class="external-link"><code>vignettes/ScrambledTreeBuilder.Rmd</code></a></small>
       <div class="d-none name"><code>ScrambledTreeBuilder.Rmd</code></div>
     </div>
 
@@ -77,7 +77,7 @@ in the Tree of Life</a> project.</p>
 <em>ggplot2</em> format but you need to load the <em>ggplot2</em>
 package to further customize them.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/brennern/ScrambledTreeBuilder" class="external-link">ScrambledTreeBuilder</a></span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressPackageStartupMessages</a></span><span class="op">(</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/oist/ScrambledTreeBuilder" class="external-link">ScrambledTreeBuilder</a></span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressPackageStartupMessages</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span>              <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressPackageStartupMessages</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -232,8 +232,8 @@ is recommented to define a clade by the most recent common ancestor from
 a pair of species. The <code><a href="../reference/subTree.html">subTree()</a></code> function can take
 <code>FocalClade</code> objects instead of node IDs as input.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="op">(</span><span class="va">Halobacterium</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/focalClade.html">focalClade</a></span><span class="op">(</span><span class="va">Tibble</span>, <span class="st">"Halobacterium_noricense"</span>, <span class="st">"Halobacterium_salinarum"</span>, <span class="st">"blue"</span>, <span class="st">"Halobacterium genus"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Halobacterium genus, node ID: 10, number of genomes: 3</span></span>
+<code class="sourceCode R"><span><span class="op">(</span><span class="va">Halobacterium</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/focalClade.html">focalClade</a></span><span class="op">(</span><span class="va">Tibble</span>, <span class="st">"Halobacterium_noricense"</span>, <span class="st">"Halobacterium_salinarum"</span>, <span class="st">"blue"</span>, <span class="st">"Halobacterium"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Halobacterium, node ID: 10, number of genomes: 3</span></span>
 <span><span class="va">Halobacterium</span><span class="op">@</span><span class="va">genomeIDs</span></span>
 <span><span class="co">#&gt; [1] "Halobacterium_litoreum"  "Halobacterium_noricense"</span></span>
 <span><span class="co">#&gt; [3] "Halobacterium_salinarum"</span></span>
@@ -253,12 +253,75 @@ a pair of species. The <code><a href="../reference/subTree.html">subTree()</a></
 <p>The focal clade objects can be added to plots to highlight the clades
 in the selected colors.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">Haloferax</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/focalClade.html">focalClade</a></span><span class="op">(</span><span class="va">Tibble</span>, <span class="st">"Haloferax_mediterranei"</span>, <span class="st">"Haloferax_volcanii"</span>, <span class="st">"green3"</span>, <span class="st">"Haloferax genus"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">Haloferax</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/focalClade.html">focalClade</a></span><span class="op">(</span><span class="va">Tibble</span>, <span class="st">"Haloferax_mediterranei"</span>, <span class="st">"Haloferax_volcanii"</span>, <span class="st">"green3"</span>, <span class="st">"Haloferax"</span><span class="op">)</span></span>
 <span><span class="op">(</span><span class="va">clades</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/FocalCladeList.html">FocalCladeList</a></span><span class="op">(</span>Halobacterium<span class="op">=</span><span class="va">Halobacterium</span>, Haloferax<span class="op">=</span><span class="va">Haloferax</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Halobacterium genus, node ID: 10, number of genomes: 3</span></span>
-<span><span class="co">#&gt; Haloferax genus, node ID: 8, number of genomes: 2</span></span>
+<span><span class="co">#&gt; Halobacterium, node ID: 10, number of genomes: 3</span></span>
+<span><span class="co">#&gt; Haloferax, node ID: 8, number of genomes: 2</span></span>
 <span><span class="fu"><a href="../reference/visualizeTree.html">visualizeTree</a></span><span class="op">(</span><span class="va">Tibble</span><span class="op">)</span> <span class="op">+</span> <span class="va">clades</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Focal clade highlight"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/focalCladeList-1.png" class="r-plt" alt="" width="700"></p>
+</div>
+<div class="section level2">
+<h2 id="species-traits">Species traits<a class="anchor" aria-label="anchor" href="#species-traits"></a>
+</h2>
+<p>Some species traits, such as the number of chromosomes, belong to
+each species, not to pairs of species. <code><a href="../reference/makeTraitTibble.html">makeTraitTibble()</a></code>
+copies them from a <em>taxon table</em>, with one row per species, to
+the tips (the leaves) of the tree. With the <code>trait</code> option,
+<code><a href="../reference/visualizeTree.html">visualizeTree()</a></code> colors the branches of the tree by that
+column, reconstructing the values of the ancestors with
+<code><a href="../reference/ancestralStates.html">ancestralStates()</a></code>, so that lineages keep the same color
+until the trait changes. The most common value is drawn in grey so that
+the changes stand out, and branches where parsimony can not decide
+between two values are dashed. Focal clades are best added as bars with
+<code><a href="../reference/cladeBars.html">cladeBars()</a></code>, to avoid color clashes with the branches.</p>
+<p>The <code>Halo_Taxons</code> example table has a made-up trait,
+<code>Toy_trait</code>, with small integer values like chromosome
+numbers would have (the real Haloarchaea in this example have a single
+chromosome). In a real analysis, read your taxon table from a file with
+the species names as row names.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">Halo_Taxons</span></span>
+<span><span class="co">#&gt;                         Toy_trait</span></span>
+<span><span class="co">#&gt; Halobacterium_litoreum          4</span></span>
+<span><span class="co">#&gt; Halobacterium_noricense         3</span></span>
+<span><span class="co">#&gt; Halobacterium_salinarum         3</span></span>
+<span><span class="co">#&gt; Haloferax_mediterranei          2</span></span>
+<span><span class="co">#&gt; Haloferax_volcanii              2</span></span>
+<span><span class="co">#&gt; Salarchaeum_japonicum           5</span></span>
+<span><span class="va">Tibble</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeTraitTibble.html">makeTraitTibble</a></span><span class="op">(</span><span class="va">Tibble</span>, <span class="va">Halo_Taxons</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/visualizeTree.html">visualizeTree</a></span><span class="op">(</span><span class="va">Tibble</span>, value <span class="op">=</span> <span class="cn">NULL</span>, trait <span class="op">=</span> <span class="st">"Toy_trait"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="../reference/cladeBars.html">cladeBars</a></span><span class="op">(</span><span class="va">clades</span><span class="op">)</span></span></code></pre></div>
+<p><img src="ScrambledTreeBuilder_files/figure-html/trait-1.png" class="r-plt" alt="" width="700"></p>
+<p>The branch leading to <em>H. litoreum</em> has its own color:
+parsimony places the change from 3 to 4 there, after the split from
+<em>H. noricense</em>.</p>
+<p>Parsimony ignores branch lengths and resolves nodes whenever one
+value needs fewer changes. For a statistical view of the uncertainty,
+use <code>method = "ML"</code> to reconstruct ancestral values by
+maximum likelihood with <code><a href="https://rdrr.io/pkg/ape/man/ace.html" class="external-link">ape::ace()</a></code>. The
+<code>"ordered"</code> model only allows changes by one step at a time,
+as for chromosome numbers changed by fusions and fissions. Nodes whose
+most likely value has a probability below <code>threshold</code> are
+dashed. With only six species, the likelihood is uncertain everywhere,
+so let’s lower the threshold.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/visualizeTree.html">visualizeTree</a></span><span class="op">(</span><span class="va">Tibble</span>, value <span class="op">=</span> <span class="cn">NULL</span>, trait <span class="op">=</span> <span class="st">"Toy_trait"</span>,</span>
+<span>              method <span class="op">=</span> <span class="st">"ML"</span>, model <span class="op">=</span> <span class="st">"ordered"</span>, threshold <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/cladeBars.html">cladeBars</a></span><span class="op">(</span><span class="va">clades</span><span class="op">)</span></span></code></pre></div>
+<p><img src="ScrambledTreeBuilder_files/figure-html/trait_ML-1.png" class="r-plt" alt="" width="700"></p>
+<p>Values stored on the tree (see <code><a href="../reference/makeValueTibble.html">makeValueTibble()</a></code> below)
+can be shown on the internal nodes, as labels or, for large trees, as
+points (<code>points = TRUE</code>). They have their own colour scale.
+The axis shows the distance that was used to build the tree, here the
+percent difference, between the species on each side of a node (use
+<code>axis = "percent"</code> when the distances are fractions, and
+<code>axis = "none"</code> to remove it). The axis has no title: add one
+with <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs()</a></code>.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/makeValueTibble.html">makeValueTibble</a></span><span class="op">(</span><span class="va">Tibble</span>, <span class="va">valueMatrix</span>, colname <span class="op">=</span> <span class="st">"Scrambling_index"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/visualizeTree.html">visualizeTree</a></span><span class="op">(</span><span class="st">"Scrambling_index"</span>, trait <span class="op">=</span> <span class="st">"Toy_trait"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/cladeBars.html">cladeBars</a></span><span class="op">(</span><span class="va">clades</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Scrambling index"</span>, x <span class="op">=</span> <span class="st">"Pairwise percent difference"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="ScrambledTreeBuilder_files/figure-html/trait_values-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 <div class="section level2">
 <h2 id="heatmaps">Heatmaps<a class="anchor" aria-label="anchor" href="#heatmaps"></a>
@@ -267,10 +330,10 @@ in the selected colors.</p>
 to plot the values from the distance matrices as a heatmap in which rows
 and columns are in the same order as the branches of the tree. Focal
 clades can be highlighted too.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/treeHeatMap.html">treeHeatMap</a></span><span class="op">(</span><span class="va">treeMatrix</span>,  <span class="va">Tibble</span>, <span class="va">clades</span>, main <span class="op">=</span> <span class="st">"Percent difference"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/heatmaps-1.png" class="r-plt" alt="" width="700"></p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/treeHeatMap.html">treeHeatMap</a></span><span class="op">(</span><span class="va">valueMatrix</span>, <span class="va">Tibble</span>, <span class="va">clades</span>, main <span class="op">=</span> <span class="st">"Scrambling index"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/heatmaps-2.png" class="r-plt" alt="" width="700"></p>
 </div>
@@ -283,47 +346,48 @@ using the <code><a href="../reference/makeValueTibble.html">makeValueTibble()</a
 reduces a pairwise matrix to the tree, by averaging all the pairs
 sharing the same most recent common ancestor, represented by an internal
 node in the tree.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">tibbleWithValues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeValueTibble.html">makeValueTibble</a></span><span class="op">(</span><span class="va">Tibble</span>, <span class="va">valueMatrix</span>, colname <span class="op">=</span> <span class="st">"Scrambling_index"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tbl_tree abstraction: 11 × 8</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># which can be converted to treedata or phylo </span></span></span>
-<span><span class="co"><span style="color: #949494;">#&gt; # via as.treedata or as.phylo</span></span></span>
-<span><span class="co">#&gt;    parent  node branch.length label       isTip     y bootstrap Scrambling_index</span></span>
-<span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>     11     1         10.6  Halobacter… TRUE   5           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>     11     2         10.6  Halobacter… TRUE   6           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>     10     3         12.3  Halobacter… TRUE   4           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>      8     4          9.85 Haloferax_… TRUE   1           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>      8     5          9.85 Haloferax_… TRUE   2           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>      9     6         13.9  Salarchaeu… TRUE   3           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>      7     7         <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>          FALSE  2.69        <span style="color: #BB0000;">NA</span>            0.926</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>      7     8          5.79 <span style="color: #BB0000;">NA</span>          FALSE  1.5         <span style="color: #BB0000;">NA</span>            0.683</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>      7     9          1.75 <span style="color: #BB0000;">NA</span>          FALSE  3.88        <span style="color: #BB0000;">NA</span>            0.869</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>      9    10          1.57 <span style="color: #BB0000;">NA</span>          FALSE  4.75        <span style="color: #BB0000;">NA</span>            0.618</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span>     10    11          1.70 <span style="color: #BB0000;">NA</span>          FALSE  5.5         <span style="color: #BB0000;">NA</span>            0.605</span></span></code></pre></div>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="op">(</span><span class="va">tibbleWithMultipleValues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeValueTibble.html">makeValueTibble</a></span><span class="op">(</span><span class="va">tibbleWithValues</span>, <span class="va">treeMatrix</span>, colname <span class="op">=</span> <span class="st">"Percent_difference"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tbl_tree abstraction: 11 × 9</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># which can be converted to treedata or phylo </span></span></span>
 <span><span class="co"><span style="color: #949494;">#&gt; # via as.treedata or as.phylo</span></span></span>
-<span><span class="co">#&gt;    parent  node branch.length label       isTip     y bootstrap Scrambling_index</span></span>
-<span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>     11     1         10.6  Halobacter… TRUE   5           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>     11     2         10.6  Halobacter… TRUE   6           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>     10     3         12.3  Halobacter… TRUE   4           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>      8     4          9.85 Haloferax_… TRUE   1           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>      8     5          9.85 Haloferax_… TRUE   2           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>      9     6         13.9  Salarchaeu… TRUE   3           <span style="color: #BB0000;">NA</span>           <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>      7     7         <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>          FALSE  2.69        <span style="color: #BB0000;">NA</span>            0.926</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>      7     8          5.79 <span style="color: #BB0000;">NA</span>          FALSE  1.5         <span style="color: #BB0000;">NA</span>            0.683</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>      7     9          1.75 <span style="color: #BB0000;">NA</span>          FALSE  3.88        <span style="color: #BB0000;">NA</span>            0.869</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>      9    10          1.57 <span style="color: #BB0000;">NA</span>          FALSE  4.75        <span style="color: #BB0000;">NA</span>            0.618</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span>     10    11          1.70 <span style="color: #BB0000;">NA</span>          FALSE  5.5         <span style="color: #BB0000;">NA</span>            0.605</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: Percent_difference &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="co">#&gt;    parent  node branch.length label              isTip     y bootstrap Toy_trait</span></span>
+<span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>     11     1         10.6  Halobacterium_lit… TRUE   5           <span style="color: #BB0000;">NA</span>         4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>     11     2         10.6  Halobacterium_nor… TRUE   6           <span style="color: #BB0000;">NA</span>         3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>     10     3         12.3  Halobacterium_sal… TRUE   4           <span style="color: #BB0000;">NA</span>         3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>      8     4          9.85 Haloferax_mediter… TRUE   1           <span style="color: #BB0000;">NA</span>         2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>      8     5          9.85 Haloferax_volcanii TRUE   2           <span style="color: #BB0000;">NA</span>         2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>      9     6         13.9  Salarchaeum_japon… TRUE   3           <span style="color: #BB0000;">NA</span>         5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>      7     7         <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>                 FALSE  2.69        <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>      7     8          5.79 <span style="color: #BB0000;">NA</span>                 FALSE  1.5         <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>      7     9          1.75 <span style="color: #BB0000;">NA</span>                 FALSE  3.88        <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>      9    10          1.57 <span style="color: #BB0000;">NA</span>                 FALSE  4.75        <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span>     10    11          1.70 <span style="color: #BB0000;">NA</span>                 FALSE  5.5         <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: Scrambling_index &lt;dbl&gt;</span></span></span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="op">(</span><span class="va">tibbleWithMultipleValues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/makeValueTibble.html">makeValueTibble</a></span><span class="op">(</span><span class="va">tibbleWithValues</span>, <span class="va">treeMatrix</span>, colname <span class="op">=</span> <span class="st">"Percent_difference"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tbl_tree abstraction: 11 × 10</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># which can be converted to treedata or phylo </span></span></span>
+<span><span class="co"><span style="color: #949494;">#&gt; # via as.treedata or as.phylo</span></span></span>
+<span><span class="co">#&gt;    parent  node branch.length label              isTip     y bootstrap Toy_trait</span></span>
+<span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>     11     1         10.6  Halobacterium_lit… TRUE   5           <span style="color: #BB0000;">NA</span>         4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>     11     2         10.6  Halobacterium_nor… TRUE   6           <span style="color: #BB0000;">NA</span>         3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>     10     3         12.3  Halobacterium_sal… TRUE   4           <span style="color: #BB0000;">NA</span>         3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>      8     4          9.85 Haloferax_mediter… TRUE   1           <span style="color: #BB0000;">NA</span>         2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>      8     5          9.85 Haloferax_volcanii TRUE   2           <span style="color: #BB0000;">NA</span>         2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>      9     6         13.9  Salarchaeum_japon… TRUE   3           <span style="color: #BB0000;">NA</span>         5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>      7     7         <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>                 FALSE  2.69        <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>      7     8          5.79 <span style="color: #BB0000;">NA</span>                 FALSE  1.5         <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>      7     9          1.75 <span style="color: #BB0000;">NA</span>                 FALSE  3.88        <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>      9    10          1.57 <span style="color: #BB0000;">NA</span>                 FALSE  4.75        <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span>     10    11          1.70 <span style="color: #BB0000;">NA</span>                 FALSE  5.5         <span style="color: #BB0000;">NA</span>        <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 2 more variables: Scrambling_index &lt;dbl&gt;, Percent_difference &lt;dbl&gt;</span></span></span></code></pre></div>
 <p>We made multiple tables to show the step-by-step process, but
 typically one would just keep the last table. This can be done with
 pipes.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/makeTidyTree.html">makeTidyTree</a></span><span class="op">(</span><span class="op">(</span><span class="va">treeMatrix</span><span class="op">/</span><span class="fl">2</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">treeMatrix</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/makeValueTibble.html">makeValueTibble</a></span><span class="op">(</span><span class="va">valueMatrix</span>, colname <span class="op">=</span> <span class="st">"Scrambling_index"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/makeValueTibble.html">makeValueTibble</a></span><span class="op">(</span><span class="va">treeMatrix</span>,  colname <span class="op">=</span> <span class="st">"Percent_difference"</span><span class="op">)</span></span>
@@ -353,34 +417,29 @@ trees. In our case, we have generated a tree built based on nucleotide
 percent difference values as a distance, and computed average scrambling
 index for all the nodes. We can plot these values as labels on the
 tree.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/visualizeTree.html">visualizeTree</a></span><span class="op">(</span><span class="va">tibbleWithMultipleValues</span>, <span class="st">"Scrambling_index"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Tree built with Percent difference and labelled with Scrambling Index"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="va">clades</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/tree_with_SI-1.png" class="r-plt" alt="" width="700"></p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/visualizeTree.html">visualizeTree</a></span><span class="op">(</span><span class="va">tibbleWithMultipleValues</span>, <span class="va">tibbleWithMultipleValues</span><span class="op">$</span><span class="va">Scrambling_index</span>, ynudge <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Tree labeled with Scrambling Index and Percent Difference"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html" class="external-link">scale_color_viridis_c</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"Scrambling index"</span>, option <span class="op">=</span> <span class="st">"cividis"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggnewscale</span><span class="fu">::</span><span class="fu"><a href="https://eliocamp.github.io/ggnewscale/reference/new_scale.html" class="external-link">new_scale_colour</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggtree</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_label</a></span><span class="op">(</span><span class="fu">ggtree</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">Percent_difference</span><span class="op">)</span>, color <span class="op">=</span> <span class="va">Percent_difference</span><span class="op">)</span>, label.size <span class="op">=</span> <span class="fl">0.25</span>, size <span class="op">=</span> <span class="fl">3</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span>, label.padding <span class="op">=</span> <span class="fu">ggtree</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="st">"lines"</span><span class="op">)</span>, nudge_y <span class="op">=</span> <span class="op">-</span><span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">viridis</span><span class="fu">::</span><span class="fu"><a href="https://sjmgarnier.github.io/viridis/reference/scale_viridis.html" class="external-link">scale_color_viridis</a></span><span class="op">(</span>option <span class="op">=</span> <span class="st">"magma"</span>, name <span class="op">=</span> <span class="st">"Percent Identity"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: The `label.size` argument of `geom_label()` is deprecated as of ggplot2 3.5.0.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use the `linewidth` argument instead.</span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">generated.</span></span></span></code></pre></div>
+<span>  <span class="fu">ggtree</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_label</a></span><span class="op">(</span><span class="fu">ggtree</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">Percent_difference</span><span class="op">)</span>, color <span class="op">=</span> <span class="va">Percent_difference</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">0.25</span>, size <span class="op">=</span> <span class="fl">3</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span>, label.padding <span class="op">=</span> <span class="fu">ggtree</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="st">"lines"</span><span class="op">)</span>, nudge_y <span class="op">=</span> <span class="op">-</span><span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">viridis</span><span class="fu">::</span><span class="fu"><a href="https://sjmgarnier.github.io/viridis/reference/scale_viridis.html" class="external-link">scale_color_viridis</a></span><span class="op">(</span>option <span class="op">=</span> <span class="st">"magma"</span>, name <span class="op">=</span> <span class="st">"Percent Identity"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/two_value_plot-1.png" class="r-plt" alt="" width="700"></p>
 <p>Of course, if you spotted an interesting sub-tree, you can plot the
 node IDs to easily extract it for further analysis.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/visualizeTree.html">visualizeTree</a></span><span class="op">(</span><span class="va">tibbleWithMultipleValues</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/tree_with_node_IDs_again-1.png" class="r-plt" alt="" width="700"></p>
 <p>The <code>subTree</code> function can conveniently be used with R’s
 pipe operator to cut a sub-tree at a chosen node.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/visualizeTree.html">visualizeTree</a></span><span class="op">(</span><span class="va">tibbleWithMultipleValues</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/subTree.html">subTree</a></span><span class="op">(</span>node <span class="op">=</span> <span class="fl">9</span><span class="op">)</span>, <span class="st">"Percent_difference"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/subTree_node_9-1.png" class="r-plt" alt="" width="700"></p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/subMatrix.html">subMatrix</a></span><span class="op">(</span><span class="va">Tibble</span>, <span class="va">valueMatrix</span>, <span class="fl">9</span>, simpl<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;             H_litoreum H_noricense H_salinarum S_japonicum</span></span>
 <span><span class="co">#&gt; H_litoreum   0.0000000   0.6054199   0.4662469   0.8119173</span></span>
@@ -400,43 +459,32 @@ with percent difference.</p>
 <p>In the MRCA 2D kind of plots, values are aggregated by common
 ancestor, and ploted with error bars (which we do not see here because
 there is not enough data). MRCAs are colored by their focal clade.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">exDataFrame</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/recordAncestor.html">recordAncestor</a></span><span class="op">(</span><span class="va">exDataFrame</span>, <span class="va">Tibble</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/MRCAs.html">MRCAs</a></span><span class="op">(</span> <span class="va">exDataFrame</span>, <span class="va">clades</span></span>
-<span>     , dim1 <span class="op">=</span> <span class="st">"percent_difference_local"</span></span>
-<span>     , dim2 <span class="op">=</span> <span class="st">"index_avg_strandDiscord"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/MRCA_2D_plot.html">MRCA_2D_plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">exDataFrame</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/recordClades.html">recordClades</a></span><span class="op">(</span><span class="va">exDataFrame</span>, <span class="va">clades</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/MRCA_2D_plot.html">MRCA_2D_plot</a></span><span class="op">(</span> <span class="va">exDataFrame</span>, <span class="va">clades</span></span>
+<span>            , x <span class="op">=</span> <span class="st">"percent_difference_local"</span></span>
+<span>            , y <span class="op">=</span> <span class="st">"index_avg_strandDiscord"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/MRCA_plot-1.png" class="r-plt" alt="" width="700"></p>
+<p>In this example, the plots are not dense but in real datasets they
+can contain tens of thousands of points. Remember that we have two
+values per pair of species (A vs B and B vs A). To simplify the plot by
+averaging the two alignment replicates, use
+<code><a href="../reference/averageResults.html">averageResults()</a></code> like below.</p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">exDataFrameSym</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/averageResults.html">averageResults</a></span><span class="op">(</span><span class="va">exDataFrame</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/MRCA_2D_plot.html">MRCA_2D_plot</a></span><span class="op">(</span><span class="va">exDataFrameSym</span>, <span class="va">clades</span><span class="op">)</span></span></code></pre></div>
+<p><img src="ScrambledTreeBuilder_files/figure-html/MRCA_plot_sym-1.png" class="r-plt" alt="" width="700"></p>
+<p>Clades that were aligned separately can be plotted together, after
+combining their annotated tables with
+<code><a href="../reference/combineBranches.html">combineBranches()</a></code>.</p>
 <p>In ellipse plots, all the pairs of species are displayed and grouped
-by MRCA. These groups are colored by focal clades. Remember that we have
-two values per pair of species (A vs B and B vs A). To simplify the
-plot, use the <code><a href="../reference/averageResults.html">averageResults()</a></code> function like below.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">exDataFrame</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/recordClades.html">recordClades</a></span><span class="op">(</span><span class="va">exDataFrame</span>, <span class="va">clades</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/ellipsePlot.html">ellipsePlot</a></span><span class="op">(</span> <span class="va">exDataFrame</span></span>
-<span>           , dim1 <span class="op">=</span> <span class="st">"percent_difference_local"</span></span>
-<span>           , dim2 <span class="op">=</span> <span class="st">"index_avg_strandDiscord"</span><span class="op">)</span></span></code></pre></div>
+by MRCA. These groups are colored by focal clades.</p>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/ellipsePlot.html">ellipsePlot</a></span><span class="op">(</span> <span class="va">exDataFrameSym</span></span>
+<span>           , x <span class="op">=</span> <span class="st">"percent_difference_local"</span></span>
+<span>           , y <span class="op">=</span> <span class="st">"index_avg_strandDiscord"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ScrambledTreeBuilder_files/figure-html/ellipse_plot-1.png" class="r-plt" alt="" width="700"></p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/ellipsePlot.html">ellipsePlot</a></span><span class="op">(</span> <span class="va">exDataFrame</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/averageResults.html">averageResults</a></span><span class="op">(</span><span class="op">)</span></span>
-<span>           , dim1 <span class="op">=</span> <span class="st">"percent_difference_local"</span></span>
-<span>           , dim2 <span class="op">=</span> <span class="st">"index_avg_strandDiscord"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: There was 1 warning in `summarise()`.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> In argument: `across(where(is.numeric), mean, na.rm = TRUE)`.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> In group 1: `lab = "Halobacterium_noricense\nHalobacterium_litoreum"`.</span></span>
-<span><span class="co">#&gt; Caused by warning:</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> The `...` argument of `across()` is deprecated as of dplyr 1.1.0.</span></span>
-<span><span class="co">#&gt; Supply arguments directly to `.fns` through an anonymous function instead.</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   # Previously</span></span>
-<span><span class="co">#&gt;   across(a:b, mean, na.rm = TRUE)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   # Now</span></span>
-<span><span class="co">#&gt;   across(a:b, \(x) mean(x, na.rm = TRUE))</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">ScrambledTreeBuilder</span> package.</span></span>
-<span><span class="co">#&gt;   Please report the issue at</span></span>
-<span><span class="co">#&gt;   <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/brennern/ScrambledTreeBuilder/issues&gt;</span>.</span></span></code></pre></div>
-<p><img src="ScrambledTreeBuilder_files/figure-html/ellipse_plot-2.png" class="r-plt" alt="" width="700"></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -11,7 +11,7 @@ want to plot only one point per pair.  This function produces the averages."></h
 
     <a class="navbar-brand me-2" href="../index.html">ScrambledTreeBuilder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,7 +24,7 @@ want to plot only one point per pair.  This function produces the averages."></h
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/brennern/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/oist/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -34,7 +34,7 @@ want to plot only one point per pair.  This function produces the averages."></h
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Average results</h1>
-      <small class="dont-index">Source: <a href="https://github.com/brennern/ScrambledTreeBuilder/blob/master/R/averageResults.R" class="external-link"><code>R/averageResults.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/oist/ScrambledTreeBuilder/blob/master/R/averageResults.R" class="external-link"><code>R/averageResults.R</code></a></small>
       <div class="d-none name"><code>averageResults.Rd</code></div>
     </div>
 
@@ -46,14 +46,14 @@ want to plot only one point per pair.  This function produces the averages.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">averageResults</span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">averageResults</span><span class="op">(</span><span class="va">pairwise_data</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
+<dl><dt id="arg-pairwise-data">pairwise_data<a class="anchor" aria-label="anchor" href="#arg-pairwise-data"></a></dt>
 <dd><p>A results data frame produced by <code><a href="formatStats.html">formatStats()</a></code> (therefore)
 having a proper <code>lab</code> column.</p></dd>
 
@@ -64,6 +64,10 @@ having a proper <code>lab</code> column.</p></dd>
 <em>dplyr</em>…</p>
     </div>
     <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="MRCA_2D_plot.html">MRCA_2D_plot()</a></code></p></div>
+    </div>
+    <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
     <p>Charles Plessy</p>
     </div>
@@ -71,22 +75,7 @@ having a proper <code>lab</code> column.</p></dd>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">averageResults</span><span class="op">(</span><span class="va">Halo_DF</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>There was 1 warning in `summarise()`.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> In argument: `across(where(is.numeric), mean, na.rm = TRUE)`.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> In group 1: `lab = "Halobacterium_noricense\nHalobacterium_litoreum"`.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> Caused by warning:</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> The `...` argument of `across()` is deprecated as of dplyr 1.1.0.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> Supply arguments directly to `.fns` through an anonymous function instead.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   # Previously</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   across(a:b, mean, na.rm = TRUE)</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   # Now</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   across(a:b, \(x) mean(x, na.rm = TRUE))</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">ScrambledTreeBuilder</span> package.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   Please report the issue at</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/brennern/ScrambledTreeBuilder/issues&gt;</span>.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 15 × 237</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 15 × 239</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    lab                aligned_length_Min aligned_length_Q1 aligned_length_Median</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> <span style="color: #949494;">"</span>Halobacterium_no…               64                718.                 <span style="text-decoration: underline;">1</span>416.</span>
@@ -104,7 +93,7 @@ having a proper <code>lab</code> column.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span> <span style="color: #949494;">"</span>Salarchaeum_japo…               79                631                  <span style="text-decoration: underline;">1</span>104 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">14</span> <span style="color: #949494;">"</span>Salarchaeum_japo…               73                566.                  942.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">15</span> <span style="color: #949494;">"</span>Salarchaeum_japo…               76                622.                 <span style="text-decoration: underline;">1</span>004.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 233 more variables: aligned_length_Mean &lt;dbl&gt;, aligned_length_Q3 &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 235 more variables: aligned_length_Mean &lt;dbl&gt;, aligned_length_Q3 &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   aligned_length_Max &lt;dbl&gt;, aligned_length_L50 &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   aligned_length_Total &lt;dbl&gt;, aligned_length_N &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   aligned_score_Min &lt;dbl&gt;, aligned_score_Q1 &lt;dbl&gt;,</span></span>

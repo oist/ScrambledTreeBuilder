@@ -28,7 +28,7 @@ version of the <https://nf-co.re/pairgenomealign> pipeline.
 ## See also
 
 Other Lazy-loaded data:
-[`Haloarchaea`](https://brennern.github.io/ScrambledTreeBuilder/reference/Haloarchaea.md)
+[`Haloarchaea`](https://oist.github.io/ScrambledTreeBuilder/reference/Haloarchaea.md)
 
 ## Author
 
@@ -65,18 +65,19 @@ oikData
 #> 10    21  2.10 0.316 0.00382 0.000751     2 Oikopleura
 #> 
 #> $`2025_07_17`
-#> # A tibble: 10 × 8
-#>     MRCA     x     y      xerr     yerr     n clade      color
-#>    <dbl> <dbl> <dbl>     <dbl>    <dbl> <int> <chr>      <chr>
-#>  1    20 22.7  0.870 0.292     0.0255      36 Oikopleura red  
-#>  2    25  3.36 0.152 0.00191   0.000429     2 Oikopleura red  
-#>  3    26 13.1  0.725 0.188     0.0241      36 Oikopleura red  
-#>  4    27  2.60 0.256 0.0210    0.00527      4 Oikopleura red  
-#>  5    28  2.87 0.377 0.104     0.0639      10 Oikopleura red  
-#>  6    29  2.61 0.428 0.0674    0.0523       8 Oikopleura red  
-#>  7    30  2.41 0.324 0.0248    0.0415       6 Oikopleura red  
-#>  8    31  1.17 0.203 0.0000707 0.0261       2 Oikopleura red  
-#>  9    32  2.31 0.310 0.0268    0.0740       4 Oikopleura red  
-#> 10    33  2.09 0.252 0.00233   0.0243       2 Oikopleura red  
+#> # A tibble: 10 × 12
+#>     MRCA     x     y      xerr     yerr     n clade color hover_text type   size
+#>    <dbl> <dbl> <dbl>     <dbl>    <dbl> <int> <chr> <chr> <chr>      <chr> <dbl>
+#>  1    20 22.7  0.870 0.292     0.0255      36 Oiko… red   MRCA: 20<… MRCA      4
+#>  2    25  3.36 0.152 0.00191   0.000429     2 Oiko… red   MRCA: 25<… MRCA      4
+#>  3    26 13.1  0.725 0.188     0.0241      36 Oiko… red   MRCA: 26<… MRCA      4
+#>  4    27  2.60 0.256 0.0210    0.00527      4 Oiko… red   MRCA: 27<… MRCA      4
+#>  5    28  2.87 0.377 0.104     0.0639      10 Oiko… red   MRCA: 28<… MRCA      4
+#>  6    29  2.61 0.428 0.0674    0.0523       8 Oiko… red   MRCA: 29<… MRCA      4
+#>  7    30  2.41 0.324 0.0248    0.0415       6 Oiko… red   MRCA: 30<… MRCA      4
+#>  8    31  1.17 0.203 0.0000707 0.0261       2 Oiko… red   MRCA: 31<… MRCA      4
+#>  9    32  2.31 0.310 0.0268    0.0740       4 Oiko… red   MRCA: 32<… MRCA      4
+#> 10    33  2.09 0.252 0.00233   0.0243       2 Oiko… red   MRCA: 33<… MRCA      4
+#> # ℹ 1 more variable: alpha <dbl>
 #> 
 ```

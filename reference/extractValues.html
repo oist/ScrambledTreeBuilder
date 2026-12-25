@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ScrambledTreeBuilder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -20,7 +20,7 @@
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/brennern/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/oist/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -30,7 +30,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Extract values from a matrix.</h1>
-      <small class="dont-index">Source: <a href="https://github.com/brennern/ScrambledTreeBuilder/blob/master/R/extractValues.R" class="external-link"><code>R/extractValues.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/oist/ScrambledTreeBuilder/blob/master/R/extractValues.R" class="external-link"><code>R/extractValues.R</code></a></small>
       <div class="d-none name"><code>extractValues.Rd</code></div>
     </div>
 
@@ -40,7 +40,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">extractValues</span><span class="op">(</span><span class="va">node</span>, <span class="va">your_tibble</span>, <span class="va">your_matrix</span>, fun <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">extractValues</span><span class="op">(</span><span class="va">node</span>, <span class="va">your_tibble</span>, <span class="va">pairwise_matrix</span>, fun <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -55,7 +55,7 @@
 <dd><p>Tibble data developed from tree.</p></dd>
 
 
-<dt id="arg-your-matrix">your_matrix<a class="anchor" aria-label="anchor" href="#arg-your-matrix"></a></dt>
+<dt id="arg-pairwise-matrix">pairwise_matrix<a class="anchor" aria-label="anchor" href="#arg-pairwise-matrix"></a></dt>
 <dd><p>Matrix containing species data.</p></dd>
 
 
@@ -70,17 +70,19 @@
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other Functions for trees:
+<code><a href="ancestralStates.html">ancestralStates()</a></code>,
 <code><a href="childSpecies.html">childSpecies()</a></code>,
+<code><a href="makeTraitTibble.html">makeTraitTibble()</a></code>,
 <code><a href="recordAncestor.html">recordAncestor()</a></code>,
-<code><a href="subMatrix.html">subMatrix()</a></code></p></div>
+<code><a href="salvageSpecies.html">salvageSpecies()</a></code>,
+<code><a href="subMatrix.html">subMatrix()</a></code>,
+<code><a href="subsampleSpecies.html">subsampleSpecies()</a></code></p></div>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">Halo_Tree</span><span class="op">$</span><span class="va">parent</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://rlang.r-lib.org/reference/set_names.html" class="external-link">set_names</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">extractValues</span>, <span class="va">Halo_Tree</span>, <span class="va">Halo_PercentDiff</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        7        8        9       10       11 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31.44680 19.77441 27.77575 24.60471 21.18801 </span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Average percent difference between the two branches of node 7.</span></span></span>
+<span class="r-in"><span><span class="fu">extractValues</span><span class="op">(</span><span class="fl">7</span>, <span class="va">Halo_Tree</span>, <span class="va">Halo_PercentDiff</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

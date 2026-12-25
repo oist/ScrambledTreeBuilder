@@ -58,7 +58,7 @@ yamlFileData[1]
 ```
 
 Next, we use the
-[`formatStats()`](https://brennern.github.io/ScrambledTreeBuilder/reference/formatStats.md)
+[`formatStats()`](https://oist.github.io/ScrambledTreeBuilder/reference/formatStats.md)
 function to load the YAML files into a single dataframe where each line
 is a pair of species and each column is a statistic or a metadata about
 that species comparison.
@@ -88,7 +88,7 @@ species, and the cells at each intersection contain the value for that
 pair.
 
 We perform this task with the
-[`makeMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/makeMatrix.md)
+[`makeMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeMatrix.md)
 function. It provide defaults for missing values and self-comparisons.
 In this vignette, let’s focus on the percent nucleotide difference and
 the scrambling index.
@@ -157,7 +157,7 @@ round(valueMatrix, 2)
 
 We cluster the percent nucleotide difference matrix (`treeMatrix`) to
 produce a tree in *tibble* format, using the
-[`makeTidyTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/makeTidyTree.md)
+[`makeTidyTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTidyTree.md)
 function.
 
 ``` r
@@ -206,13 +206,13 @@ tracked and highlighted by `FocalClade` objects. For robustness against
 changes in the input data or clustering approach, it is recommented to
 define a clade by the most recent common ancestor from a pair of
 species. The
-[`subTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subTree.md)
+[`subTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/subTree.md)
 function can take `FocalClade` objects instead of node IDs as input.
 
 ``` r
 
-(Halobacterium <- focalClade(Tibble, "Halobacterium_noricense", "Halobacterium_salinarum", "blue", "Halobacterium genus"))
-#> Halobacterium genus, node ID: 10, number of genomes: 3
+(Halobacterium <- focalClade(Tibble, "Halobacterium_noricense", "Halobacterium_salinarum", "blue", "Halobacterium"))
+#> Halobacterium, node ID: 10, number of genomes: 3
 Halobacterium@genomeIDs
 #> [1] "Halobacterium_litoreum"  "Halobacterium_noricense"
 #> [3] "Halobacterium_salinarum"
@@ -236,14 +236,96 @@ the selected colors.
 
 ``` r
 
-Haloferax <- focalClade(Tibble, "Haloferax_mediterranei", "Haloferax_volcanii", "green3", "Haloferax genus")
+Haloferax <- focalClade(Tibble, "Haloferax_mediterranei", "Haloferax_volcanii", "green3", "Haloferax")
 (clades <- FocalCladeList(Halobacterium=Halobacterium, Haloferax=Haloferax))
-#> Halobacterium genus, node ID: 10, number of genomes: 3
-#> Haloferax genus, node ID: 8, number of genomes: 2
+#> Halobacterium, node ID: 10, number of genomes: 3
+#> Haloferax, node ID: 8, number of genomes: 2
 visualizeTree(Tibble) + clades + ggtitle("Focal clade highlight")
 ```
 
 ![](ScrambledTreeBuilder_files/figure-html/focalCladeList-1.png)
+
+## Species traits
+
+Some species traits, such as the number of chromosomes, belong to each
+species, not to pairs of species.
+[`makeTraitTibble()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTraitTibble.md)
+copies them from a *taxon table*, with one row per species, to the tips
+(the leaves) of the tree. With the `trait` option,
+[`visualizeTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
+colors the branches of the tree by that column, reconstructing the
+values of the ancestors with
+[`ancestralStates()`](https://oist.github.io/ScrambledTreeBuilder/reference/ancestralStates.md),
+so that lineages keep the same color until the trait changes. The most
+common value is drawn in grey so that the changes stand out, and
+branches where parsimony can not decide between two values are dashed.
+Focal clades are best added as bars with
+[`cladeBars()`](https://oist.github.io/ScrambledTreeBuilder/reference/cladeBars.md),
+to avoid color clashes with the branches.
+
+The `Halo_Taxons` example table has a made-up trait, `Toy_trait`, with
+small integer values like chromosome numbers would have (the real
+Haloarchaea in this example have a single chromosome). In a real
+analysis, read your taxon table from a file with the species names as
+row names.
+
+``` r
+
+Halo_Taxons
+#>                         Toy_trait
+#> Halobacterium_litoreum          4
+#> Halobacterium_noricense         3
+#> Halobacterium_salinarum         3
+#> Haloferax_mediterranei          2
+#> Haloferax_volcanii              2
+#> Salarchaeum_japonicum           5
+Tibble <- makeTraitTibble(Tibble, Halo_Taxons)
+visualizeTree(Tibble, value = NULL, trait = "Toy_trait") + cladeBars(clades)
+```
+
+![](ScrambledTreeBuilder_files/figure-html/trait-1.png)
+
+The branch leading to *H. litoreum* has its own color: parsimony places
+the change from 3 to 4 there, after the split from *H. noricense*.
+
+Parsimony ignores branch lengths and resolves nodes whenever one value
+needs fewer changes. For a statistical view of the uncertainty, use
+`method = "ML"` to reconstruct ancestral values by maximum likelihood
+with [`ape::ace()`](https://rdrr.io/pkg/ape/man/ace.html). The
+`"ordered"` model only allows changes by one step at a time, as for
+chromosome numbers changed by fusions and fissions. Nodes whose most
+likely value has a probability below `threshold` are dashed. With only
+six species, the likelihood is uncertain everywhere, so let’s lower the
+threshold.
+
+``` r
+
+visualizeTree(Tibble, value = NULL, trait = "Toy_trait",
+              method = "ML", model = "ordered", threshold = 0.4) +
+  cladeBars(clades)
+```
+
+![](ScrambledTreeBuilder_files/figure-html/trait_ML-1.png)
+
+Values stored on the tree (see
+[`makeValueTibble()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeValueTibble.md)
+below) can be shown on the internal nodes, as labels or, for large
+trees, as points (`points = TRUE`). They have their own colour scale.
+The axis shows the distance that was used to build the tree, here the
+percent difference, between the species on each side of a node (use
+`axis = "percent"` when the distances are fractions, and `axis = "none"`
+to remove it). The axis has no title: add one with
+[`labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
+
+``` r
+
+makeValueTibble(Tibble, valueMatrix, colname = "Scrambling_index") |>
+  visualizeTree("Scrambling_index", trait = "Toy_trait") +
+  cladeBars(clades) +
+  labs(title = "Scrambling index", x = "Pairwise percent difference")
+```
+
+![](ScrambledTreeBuilder_files/figure-html/trait_values-1.png)
 
 ## Heatmaps
 
@@ -271,7 +353,7 @@ treeHeatMap(valueMatrix, Tibble, clades, main = "Scrambling index")
 To plot more data on the tree, we add other statistics to the tree
 object, here the scrambling index and the percent nucleotide difference,
 using the
-[`makeValueTibble()`](https://brennern.github.io/ScrambledTreeBuilder/reference/makeValueTibble.md)
+[`makeValueTibble()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeValueTibble.md)
 function. This operation reduces a pairwise matrix to the tree, by
 averaging all the pairs sharing the same most recent common ancestor,
 represented by an internal node in the tree.
@@ -279,44 +361,45 @@ represented by an internal node in the tree.
 ``` r
 
 (tibbleWithValues <- makeValueTibble(Tibble, valueMatrix, colname = "Scrambling_index"))
-#> # A tbl_tree abstraction: 11 × 8
+#> # A tbl_tree abstraction: 11 × 9
 #> # which can be converted to treedata or phylo 
 #> # via as.treedata or as.phylo
-#>    parent  node branch.length label       isTip     y bootstrap Scrambling_index
-#>     <int> <int>         <dbl> <chr>       <lgl> <dbl>     <dbl>            <dbl>
-#>  1     11     1         10.6  Halobacter… TRUE   5           NA           NA    
-#>  2     11     2         10.6  Halobacter… TRUE   6           NA           NA    
-#>  3     10     3         12.3  Halobacter… TRUE   4           NA           NA    
-#>  4      8     4          9.85 Haloferax_… TRUE   1           NA           NA    
-#>  5      8     5          9.85 Haloferax_… TRUE   2           NA           NA    
-#>  6      9     6         13.9  Salarchaeu… TRUE   3           NA           NA    
-#>  7      7     7         NA    NA          FALSE  2.69        NA            0.926
-#>  8      7     8          5.79 NA          FALSE  1.5         NA            0.683
-#>  9      7     9          1.75 NA          FALSE  3.88        NA            0.869
-#> 10      9    10          1.57 NA          FALSE  4.75        NA            0.618
-#> 11     10    11          1.70 NA          FALSE  5.5         NA            0.605
+#>    parent  node branch.length label              isTip     y bootstrap Toy_trait
+#>     <int> <int>         <dbl> <chr>              <lgl> <dbl>     <dbl>     <int>
+#>  1     11     1         10.6  Halobacterium_lit… TRUE   5           NA         4
+#>  2     11     2         10.6  Halobacterium_nor… TRUE   6           NA         3
+#>  3     10     3         12.3  Halobacterium_sal… TRUE   4           NA         3
+#>  4      8     4          9.85 Haloferax_mediter… TRUE   1           NA         2
+#>  5      8     5          9.85 Haloferax_volcanii TRUE   2           NA         2
+#>  6      9     6         13.9  Salarchaeum_japon… TRUE   3           NA         5
+#>  7      7     7         NA    NA                 FALSE  2.69        NA        NA
+#>  8      7     8          5.79 NA                 FALSE  1.5         NA        NA
+#>  9      7     9          1.75 NA                 FALSE  3.88        NA        NA
+#> 10      9    10          1.57 NA                 FALSE  4.75        NA        NA
+#> 11     10    11          1.70 NA                 FALSE  5.5         NA        NA
+#> # ℹ 1 more variable: Scrambling_index <dbl>
 ```
 
 ``` r
 
 (tibbleWithMultipleValues <- makeValueTibble(tibbleWithValues, treeMatrix, colname = "Percent_difference"))
-#> # A tbl_tree abstraction: 11 × 9
+#> # A tbl_tree abstraction: 11 × 10
 #> # which can be converted to treedata or phylo 
 #> # via as.treedata or as.phylo
-#>    parent  node branch.length label       isTip     y bootstrap Scrambling_index
-#>     <int> <int>         <dbl> <chr>       <lgl> <dbl>     <dbl>            <dbl>
-#>  1     11     1         10.6  Halobacter… TRUE   5           NA           NA    
-#>  2     11     2         10.6  Halobacter… TRUE   6           NA           NA    
-#>  3     10     3         12.3  Halobacter… TRUE   4           NA           NA    
-#>  4      8     4          9.85 Haloferax_… TRUE   1           NA           NA    
-#>  5      8     5          9.85 Haloferax_… TRUE   2           NA           NA    
-#>  6      9     6         13.9  Salarchaeu… TRUE   3           NA           NA    
-#>  7      7     7         NA    NA          FALSE  2.69        NA            0.926
-#>  8      7     8          5.79 NA          FALSE  1.5         NA            0.683
-#>  9      7     9          1.75 NA          FALSE  3.88        NA            0.869
-#> 10      9    10          1.57 NA          FALSE  4.75        NA            0.618
-#> 11     10    11          1.70 NA          FALSE  5.5         NA            0.605
-#> # ℹ 1 more variable: Percent_difference <dbl>
+#>    parent  node branch.length label              isTip     y bootstrap Toy_trait
+#>     <int> <int>         <dbl> <chr>              <lgl> <dbl>     <dbl>     <int>
+#>  1     11     1         10.6  Halobacterium_lit… TRUE   5           NA         4
+#>  2     11     2         10.6  Halobacterium_nor… TRUE   6           NA         3
+#>  3     10     3         12.3  Halobacterium_sal… TRUE   4           NA         3
+#>  4      8     4          9.85 Haloferax_mediter… TRUE   1           NA         2
+#>  5      8     5          9.85 Haloferax_volcanii TRUE   2           NA         2
+#>  6      9     6         13.9  Salarchaeum_japon… TRUE   3           NA         5
+#>  7      7     7         NA    NA                 FALSE  2.69        NA        NA
+#>  8      7     8          5.79 NA                 FALSE  1.5         NA        NA
+#>  9      7     9          1.75 NA                 FALSE  3.88        NA        NA
+#> 10      9    10          1.57 NA                 FALSE  4.75        NA        NA
+#> 11     10    11          1.70 NA                 FALSE  5.5         NA        NA
+#> # ℹ 2 more variables: Scrambling_index <dbl>, Percent_difference <dbl>
 ```
 
 We made multiple tables to show the step-by-step process, but typically
@@ -368,13 +451,8 @@ visualizeTree(tibbleWithMultipleValues, tibbleWithMultipleValues$Scrambling_inde
   ggplot2::ggtitle("Tree labeled with Scrambling Index and Percent Difference") +
   ggplot2::scale_color_viridis_c(name = "Scrambling index", option = "cividis") +
   ggnewscale::new_scale_colour() +
-  ggtree::geom_label(ggtree::aes(label=round(Percent_difference), color = Percent_difference), label.size = 0.25, size = 3, na.rm = TRUE, label.padding = ggtree::unit(0.15, "lines"), nudge_y = -0.2) +
+  ggtree::geom_label(ggtree::aes(label=round(Percent_difference), color = Percent_difference), linewidth = 0.25, size = 3, na.rm = TRUE, label.padding = ggtree::unit(0.15, "lines"), nudge_y = -0.2) +
   viridis::scale_color_viridis(option = "magma", name = "Percent Identity")
-#> Warning: The `label.size` argument of `geom_label()` is deprecated as of ggplot2 3.5.0.
-#> ℹ Please use the `linewidth` argument instead.
-#> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-#> generated.
 ```
 
 ![](ScrambledTreeBuilder_files/figure-html/two_value_plot-1.png)
@@ -424,51 +502,41 @@ not enough data). MRCAs are colored by their focal clade.
 ``` r
 
 exDataFrame <- recordAncestor(exDataFrame, Tibble)
-MRCAs( exDataFrame, clades
-     , dim1 = "percent_difference_local"
-     , dim2 = "index_avg_strandDiscord") |>
-  MRCA_2D_plot()
+exDataFrame <- recordClades(exDataFrame, clades)
+MRCA_2D_plot( exDataFrame, clades
+            , x = "percent_difference_local"
+            , y = "index_avg_strandDiscord")
 ```
 
 ![](ScrambledTreeBuilder_files/figure-html/MRCA_plot-1.png)
 
-In ellipse plots, all the pairs of species are displayed and grouped by
-MRCA. These groups are colored by focal clades. Remember that we have
-two values per pair of species (A vs B and B vs A). To simplify the
-plot, use the
-[`averageResults()`](https://brennern.github.io/ScrambledTreeBuilder/reference/averageResults.md)
-function like below.
+In this example, the plots are not dense but in real datasets they can
+contain tens of thousands of points. Remember that we have two values
+per pair of species (A vs B and B vs A). To simplify the plot by
+averaging the two alignment replicates, use
+[`averageResults()`](https://oist.github.io/ScrambledTreeBuilder/reference/averageResults.md)
+like below.
 
 ``` r
 
-exDataFrame <- recordClades(exDataFrame, clades)
-ellipsePlot( exDataFrame
-           , dim1 = "percent_difference_local"
-           , dim2 = "index_avg_strandDiscord")
+exDataFrameSym <- averageResults(exDataFrame)
+MRCA_2D_plot(exDataFrameSym, clades)
+```
+
+![](ScrambledTreeBuilder_files/figure-html/MRCA_plot_sym-1.png)
+
+Clades that were aligned separately can be plotted together, after
+combining their annotated tables with
+[`combineBranches()`](https://oist.github.io/ScrambledTreeBuilder/reference/combineBranches.md).
+
+In ellipse plots, all the pairs of species are displayed and grouped by
+MRCA. These groups are colored by focal clades.
+
+``` r
+
+ellipsePlot( exDataFrameSym
+           , x = "percent_difference_local"
+           , y = "index_avg_strandDiscord")
 ```
 
 ![](ScrambledTreeBuilder_files/figure-html/ellipse_plot-1.png)
-
-``` r
-
-ellipsePlot( exDataFrame |> averageResults()
-           , dim1 = "percent_difference_local"
-           , dim2 = "index_avg_strandDiscord")
-#> Warning: There was 1 warning in `summarise()`.
-#> ℹ In argument: `across(where(is.numeric), mean, na.rm = TRUE)`.
-#> ℹ In group 1: `lab = "Halobacterium_noricense\nHalobacterium_litoreum"`.
-#> Caused by warning:
-#> ! The `...` argument of `across()` is deprecated as of dplyr 1.1.0.
-#> Supply arguments directly to `.fns` through an anonymous function instead.
-#> 
-#>   # Previously
-#>   across(a:b, mean, na.rm = TRUE)
-#> 
-#>   # Now
-#>   across(a:b, \(x) mean(x, na.rm = TRUE))
-#> ℹ The deprecated feature was likely used in the ScrambledTreeBuilder package.
-#>   Please report the issue at
-#>   <https://github.com/brennern/ScrambledTreeBuilder/issues>.
-```
-
-![](ScrambledTreeBuilder_files/figure-html/ellipse_plot-2.png)

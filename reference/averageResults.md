@@ -8,20 +8,24 @@ averages.
 ## Usage
 
 ``` r
-averageResults(df)
+averageResults(pairwise_data)
 ```
 
 ## Arguments
 
-- df:
+- pairwise_data:
 
   A results data frame produced by
-  [`formatStats()`](https://brennern.github.io/ScrambledTreeBuilder/reference/formatStats.md)
+  [`formatStats()`](https://oist.github.io/ScrambledTreeBuilder/reference/formatStats.md)
   (therefore) having a proper `lab` column.
 
 ## Value
 
 A tibble, even when the input is a data frame, because we use *dplyr*…
+
+## See also
+
+[`MRCA_2D_plot()`](https://oist.github.io/ScrambledTreeBuilder/reference/MRCA_2D_plot.md)
 
 ## Author
 
@@ -31,22 +35,7 @@ Charles Plessy
 
 ``` r
 averageResults(Halo_DF)
-#> Warning: There was 1 warning in `summarise()`.
-#> ℹ In argument: `across(where(is.numeric), mean, na.rm = TRUE)`.
-#> ℹ In group 1: `lab = "Halobacterium_noricense\nHalobacterium_litoreum"`.
-#> Caused by warning:
-#> ! The `...` argument of `across()` is deprecated as of dplyr 1.1.0.
-#> Supply arguments directly to `.fns` through an anonymous function instead.
-#> 
-#>   # Previously
-#>   across(a:b, mean, na.rm = TRUE)
-#> 
-#>   # Now
-#>   across(a:b, \(x) mean(x, na.rm = TRUE))
-#> ℹ The deprecated feature was likely used in the ScrambledTreeBuilder package.
-#>   Please report the issue at
-#>   <https://github.com/brennern/ScrambledTreeBuilder/issues>.
-#> # A tibble: 15 × 237
+#> # A tibble: 15 × 239
 #>    lab                aligned_length_Min aligned_length_Q1 aligned_length_Median
 #>    <chr>                           <dbl>             <dbl>                 <dbl>
 #>  1 "Halobacterium_no…               64                718.                 1416.
@@ -64,7 +53,7 @@ averageResults(Halo_DF)
 #> 13 "Salarchaeum_japo…               79                631                  1104 
 #> 14 "Salarchaeum_japo…               73                566.                  942.
 #> 15 "Salarchaeum_japo…               76                622.                 1004.
-#> # ℹ 233 more variables: aligned_length_Mean <dbl>, aligned_length_Q3 <dbl>,
+#> # ℹ 235 more variables: aligned_length_Mean <dbl>, aligned_length_Q3 <dbl>,
 #> #   aligned_length_Max <dbl>, aligned_length_L50 <dbl>,
 #> #   aligned_length_Total <dbl>, aligned_length_N <dbl>,
 #> #   aligned_score_Min <dbl>, aligned_score_Q1 <dbl>,

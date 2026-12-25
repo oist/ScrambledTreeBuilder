@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ScrambledTreeBuilder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -20,7 +20,7 @@
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/brennern/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/oist/ScrambledTreeBuilder/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -30,9 +30,53 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/brennern/ScrambledTreeBuilder/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/oist/ScrambledTreeBuilder/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.0.0" id="scrambledtreebuilder-200">ScrambledTreeBuilder 2.0.0<a class="anchor" aria-label="anchor" href="#scrambledtreebuilder-200"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-2-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-2-0-0"></a></h3>
+<ul><li>Standardise function argument names: use <code>pairwise_data</code> for data frames, <code>pairwise_matrix</code> for matrices, and <code>species_tree</code> or <code>tree</code> for trees. This renames arguments of <code><a href="../reference/averageResults.html">averageResults()</a></code>, <code><a href="../reference/extractValues.html">extractValues()</a></code>, <code><a href="../reference/makeMatrix.html">makeMatrix()</a></code>, <code><a href="../reference/makeTidyTree.html">makeTidyTree()</a></code>, <code><a href="../reference/makeValueTibble.html">makeValueTibble()</a></code>, <code><a href="../reference/orderWithTree.html">orderWithTree()</a></code>, <code><a href="../reference/recordAncestor.html">recordAncestor()</a></code>, <code><a href="../reference/recordClades.html">recordClades()</a></code>, <code><a href="../reference/remove_outliers.html">remove_outliers()</a></code>, <code><a href="../reference/subMatrix.html">subMatrix()</a></code>, <code><a href="../reference/thinByMin.html">thinByMin()</a></code>, <code><a href="../reference/treeHeatMap.html">treeHeatMap()</a></code> and <code><a href="../reference/visualizeTree.html">visualizeTree()</a></code>.</li>
+<li>The S7 class of the trees is named <code>stbTree</code> instead of <code>ConvenientTblTree</code> (avoiding conflict with <code><a href="https://rdrr.io/pkg/ape/man/speciesTree.html" class="external-link">ape::speciesTree</a></code>).</li>
+<li>
+<code><a href="../reference/MRCA_2D_plot.html">MRCA_2D_plot()</a></code> now takes a results table annotated with <code><a href="../reference/recordAncestor.html">recordAncestor()</a></code>, and runs <code><a href="../reference/MRCAs.html">MRCAs()</a></code> internally, which is not exported anymore. It plots the pairs and the error bars by default.</li>
+<li>
+<code><a href="../reference/MRCA_2D_plot.html">MRCA_2D_plot()</a></code> and <code><a href="../reference/ellipsePlot.html">ellipsePlot()</a></code> take the names of the statistics to plot as <code>x</code> and <code>y</code>, instead of <code>dim1</code> and <code>dim2</code>.</li>
+<li>
+<code><a href="../reference/visualizeTree.html">visualizeTree()</a></code> draws an axis of the pairwise distances used to build the tree, as numbers (default) or percentages (<code>axis = "percent"</code>), or not (<code>axis = "none"</code>).</li>
+<li>
+<code><a href="../reference/formatStats.html">formatStats()</a></code> only accepts YAML files that contain nothing else than numeric values, and does not remove <code>_samplesheet</code> from the names of the pairs anymore (legacy files).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-2-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-0-0"></a></h3>
+<ul><li>New <code><a href="../reference/combineBranches.html">combineBranches()</a></code> function to analyse together several clades (<em>Branches</em>) that were aligned separately. It concatenates their results tables and adds a <code>Branch</code> column. <code><a href="../reference/MRCA_2D_plot.html">MRCA_2D_plot()</a></code> colors the data by Branch when there are no focal clades.</li>
+<li>
+<code><a href="../reference/MRCA_2D_plot.html">MRCA_2D_plot()</a></code> adds hover information to make the plot ready for Plotly (interactive features contributed by Takahiro Fujita).</li>
+<li>New <code><a href="../reference/computeENR.html">computeENR()</a></code> and <code><a href="../reference/cladeENRtable.html">cladeENRtable()</a></code> functions for detecting outlier clades.</li>
+<li>
+<code><a href="../reference/visualizeTree.html">visualizeTree()</a></code> can color the branches of a tree by a species trait stored on its tips, such as the chromosome number (<code>trait</code> option), and print the trait values next to the species names. New <code><a href="../reference/ancestralStates.html">ancestralStates()</a></code> function that reconstructs ancestral values of a species trait by parsimony or by maximum likelihood (with <code><a href="https://rdrr.io/pkg/ape/man/ace.html" class="external-link">ape::ace()</a></code>, including an ordered model for chromosome numbers).</li>
+<li>
+<code><a href="../reference/visualizeTree.html">visualizeTree()</a></code> can mark nodes with points instead of labels (<code>points = TRUE</code>), and label nothing with <code>value = NULL</code>.</li>
+<li>New <code><a href="../reference/makeTraitTibble.html">makeTraitTibble()</a></code> function to copy species traits from a taxon table to the tips of a tree, and new <code>Halo_Taxons</code> example taxon table.</li>
+<li>New <code><a href="../reference/subsampleSpecies.html">subsampleSpecies()</a></code> function to choose a subset of species whose most recent common ancestors cover a pairwise distance evenly, with replicates from different clades, to reduce all-versus-all comparisons without losing time points. The number of species can be fixed, or found from the number of replicates wanted per bin. New <code><a href="../reference/plotSubsample.html">plotSubsample()</a></code> function to report the result, and new <code><a href="../reference/salvageSpecies.html">salvageSpecies()</a></code> function to find the species to keep because their position in the tree is uncertain (long terminal branches, sides of weakly supported deep nodes).</li>
+<li>New <code><a href="../reference/cladeBars.html">cladeBars()</a></code> function to mark focal clades with bars next to the tips of tree plots instead of boxes behind the branches.</li>
+<li>New <code><a href="../reference/getDivergenceTime.html">getDivergenceTime()</a></code> and <code><a href="../reference/getTimeline.html">getTimeline()</a></code> functions to retrieve divergence times from <a href="https://timetree.org/" class="external-link">TimeTree</a> (contributed by Priscila Biller).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-and-other-changes-2-0-0">Bug fixes and other changes<a class="anchor" aria-label="anchor" href="#bug-fixes-and-other-changes-2-0-0"></a></h3>
+<ul><li>
+<code><a href="../reference/formatStats.html">formatStats()</a></code> is about 7 times faster on large datasets. It stops when the YAML files do not all have the same fields.</li>
+<li>
+<code><a href="../reference/averageResults.html">averageResults()</a></code> works on tables without focal clades.</li>
+<li>
+<code><a href="../reference/subTree.html">subTree()</a></code> now outputs trees with proper <code>isTip</code> and <code>y</code> columns.</li>
+<li>Fix <code><a href="../reference/MRCAs.html">MRCAs()</a></code> so that it does not output averages values for species in the results table but not in the input tree.</li>
+<li>Fix again accidental discarding of YAML files with <code>gz</code> in their name.</li>
+<li>Use <code>linewidth</code> instead of the deprecated <code>label.size</code> in <code><a href="../reference/visualizeTree.html">visualizeTree()</a></code> (requires ggplot2 &gt;= 3.5.0).</li>
+<li>Add <code>hover_text</code>, <code>type</code>, <code>size</code> and <code>alpha</code> columns to <code>oikData</code> <code>2025_07_17</code> so that it matches the plot data of <code><a href="../reference/MRCA_2D_plot.html">MRCA_2D_plot()</a></code>.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.3.0" id="scrambledtreebuilder-130">ScrambledTreeBuilder 1.3.0<a class="anchor" aria-label="anchor" href="#scrambledtreebuilder-130"></a></h2>
 <ul><li>Expand <code><a href="../reference/recordClades.html">recordClades()</a></code> to work on taxon tables (one genome per line).</li>

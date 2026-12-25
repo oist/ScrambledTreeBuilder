@@ -10,9 +10,14 @@ Haloarchaea genome comparisons, `Halo_PercentDiff` is a `matrix` of
 pairwise nucleotide percent differences, `Halo_Tree` a `tbl_tree` object
 computed from this matrix, in which percent difference and scrambling
 index averages were projected on the internal nodes representing most
-recent common ancestors. Finallly `Halo_FocalClades` is a
-`FocalCladeList` object highlighting the `Halobacterium` and `Haloferax`
-genuses.
+recent common ancestors. `Halo_FocalClades` is a `FocalCladeList` object
+highlighting the `Halobacterium` and `Haloferax` genuses. Finally,
+`Halo_Taxons` is a taxon table with one row per species and a made-up
+`Toy_trait` column of small integers, to illustrate how species traits,
+such as chromosome numbers, are plotted with
+[`makeTraitTibble()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTraitTibble.md)
+and
+[`visualizeTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/visualizeTree.md).
 
 ## Details
 
@@ -22,7 +27,7 @@ version of the <https://nf-co.re/pairgenomealign> pipeline.
 ## See also
 
 Other Lazy-loaded data:
-[`oikData`](https://brennern.github.io/ScrambledTreeBuilder/reference/oikData.md)
+[`oikData`](https://oist.github.io/ScrambledTreeBuilder/reference/oikData.md)
 
 ## Author
 
@@ -7317,68 +7322,37 @@ Halo_DF
 #> Salarchaeum_japonicum___Halobacterium_salinarum     Salarchaeum_japonicum\nHalobacterium_salinarum
 #> Salarchaeum_japonicum___Haloferax_mediterranei       Salarchaeum_japonicum\nHaloferax_mediterranei
 #> Salarchaeum_japonicum___Haloferax_volcanii               Salarchaeum_japonicum\nHaloferax_volcanii
-#>                                                   MRCA          focalClade
-#> Halobacterium_litoreum___Halobacterium_noricense    11 Halobacterium genus
-#> Halobacterium_litoreum___Halobacterium_salinarum    10 Halobacterium genus
-#> Halobacterium_litoreum___Haloferax_mediterranei      7                <NA>
-#> Halobacterium_litoreum___Haloferax_volcanii          7                <NA>
-#> Halobacterium_litoreum___Salarchaeum_japonicum       9                <NA>
-#> Halobacterium_noricense___Halobacterium_litoreum    11 Halobacterium genus
-#> Halobacterium_noricense___Halobacterium_salinarum   10 Halobacterium genus
-#> Halobacterium_noricense___Haloferax_mediterranei     7                <NA>
-#> Halobacterium_noricense___Haloferax_volcanii         7                <NA>
-#> Halobacterium_noricense___Salarchaeum_japonicum      9                <NA>
-#> Halobacterium_salinarum___Halobacterium_litoreum    10 Halobacterium genus
-#> Halobacterium_salinarum___Halobacterium_noricense   10 Halobacterium genus
-#> Halobacterium_salinarum___Haloferax_mediterranei     7                <NA>
-#> Halobacterium_salinarum___Haloferax_volcanii         7                <NA>
-#> Halobacterium_salinarum___Salarchaeum_japonicum      9                <NA>
-#> Haloferax_mediterranei___Halobacterium_litoreum      7                <NA>
-#> Haloferax_mediterranei___Halobacterium_noricense     7                <NA>
-#> Haloferax_mediterranei___Halobacterium_salinarum     7                <NA>
-#> Haloferax_mediterranei___Haloferax_volcanii          8     Haloferax genus
-#> Haloferax_mediterranei___Salarchaeum_japonicum       7                <NA>
-#> Haloferax_volcanii___Halobacterium_litoreum          7                <NA>
-#> Haloferax_volcanii___Halobacterium_noricense         7                <NA>
-#> Haloferax_volcanii___Halobacterium_salinarum         7                <NA>
-#> Haloferax_volcanii___Haloferax_mediterranei          8     Haloferax genus
-#> Haloferax_volcanii___Salarchaeum_japonicum           7                <NA>
-#> Salarchaeum_japonicum___Halobacterium_litoreum       9                <NA>
-#> Salarchaeum_japonicum___Halobacterium_noricense      9                <NA>
-#> Salarchaeum_japonicum___Halobacterium_salinarum      9                <NA>
-#> Salarchaeum_japonicum___Haloferax_mediterranei       7                <NA>
-#> Salarchaeum_japonicum___Haloferax_volcanii           7                <NA>
-#>                                                   focalColor
-#> Halobacterium_litoreum___Halobacterium_noricense        blue
-#> Halobacterium_litoreum___Halobacterium_salinarum        blue
-#> Halobacterium_litoreum___Haloferax_mediterranei         <NA>
-#> Halobacterium_litoreum___Haloferax_volcanii             <NA>
-#> Halobacterium_litoreum___Salarchaeum_japonicum          <NA>
-#> Halobacterium_noricense___Halobacterium_litoreum        blue
-#> Halobacterium_noricense___Halobacterium_salinarum       blue
-#> Halobacterium_noricense___Haloferax_mediterranei        <NA>
-#> Halobacterium_noricense___Haloferax_volcanii            <NA>
-#> Halobacterium_noricense___Salarchaeum_japonicum         <NA>
-#> Halobacterium_salinarum___Halobacterium_litoreum        blue
-#> Halobacterium_salinarum___Halobacterium_noricense       blue
-#> Halobacterium_salinarum___Haloferax_mediterranei        <NA>
-#> Halobacterium_salinarum___Haloferax_volcanii            <NA>
-#> Halobacterium_salinarum___Salarchaeum_japonicum         <NA>
-#> Haloferax_mediterranei___Halobacterium_litoreum         <NA>
-#> Haloferax_mediterranei___Halobacterium_noricense        <NA>
-#> Haloferax_mediterranei___Halobacterium_salinarum        <NA>
-#> Haloferax_mediterranei___Haloferax_volcanii           green3
-#> Haloferax_mediterranei___Salarchaeum_japonicum          <NA>
-#> Haloferax_volcanii___Halobacterium_litoreum             <NA>
-#> Haloferax_volcanii___Halobacterium_noricense            <NA>
-#> Haloferax_volcanii___Halobacterium_salinarum            <NA>
-#> Haloferax_volcanii___Haloferax_mediterranei           green3
-#> Haloferax_volcanii___Salarchaeum_japonicum              <NA>
-#> Salarchaeum_japonicum___Halobacterium_litoreum          <NA>
-#> Salarchaeum_japonicum___Halobacterium_noricense         <NA>
-#> Salarchaeum_japonicum___Halobacterium_salinarum         <NA>
-#> Salarchaeum_japonicum___Haloferax_mediterranei          <NA>
-#> Salarchaeum_japonicum___Haloferax_volcanii              <NA>
+#>                                                   MRCA    focalClade focalColor
+#> Halobacterium_litoreum___Halobacterium_noricense    11 Halobacterium       blue
+#> Halobacterium_litoreum___Halobacterium_salinarum    10 Halobacterium       blue
+#> Halobacterium_litoreum___Haloferax_mediterranei      7          <NA>       <NA>
+#> Halobacterium_litoreum___Haloferax_volcanii          7          <NA>       <NA>
+#> Halobacterium_litoreum___Salarchaeum_japonicum       9          <NA>       <NA>
+#> Halobacterium_noricense___Halobacterium_litoreum    11 Halobacterium       blue
+#> Halobacterium_noricense___Halobacterium_salinarum   10 Halobacterium       blue
+#> Halobacterium_noricense___Haloferax_mediterranei     7          <NA>       <NA>
+#> Halobacterium_noricense___Haloferax_volcanii         7          <NA>       <NA>
+#> Halobacterium_noricense___Salarchaeum_japonicum      9          <NA>       <NA>
+#> Halobacterium_salinarum___Halobacterium_litoreum    10 Halobacterium       blue
+#> Halobacterium_salinarum___Halobacterium_noricense   10 Halobacterium       blue
+#> Halobacterium_salinarum___Haloferax_mediterranei     7          <NA>       <NA>
+#> Halobacterium_salinarum___Haloferax_volcanii         7          <NA>       <NA>
+#> Halobacterium_salinarum___Salarchaeum_japonicum      9          <NA>       <NA>
+#> Haloferax_mediterranei___Halobacterium_litoreum      7          <NA>       <NA>
+#> Haloferax_mediterranei___Halobacterium_noricense     7          <NA>       <NA>
+#> Haloferax_mediterranei___Halobacterium_salinarum     7          <NA>       <NA>
+#> Haloferax_mediterranei___Haloferax_volcanii          8     Haloferax     green3
+#> Haloferax_mediterranei___Salarchaeum_japonicum       7          <NA>       <NA>
+#> Haloferax_volcanii___Halobacterium_litoreum          7          <NA>       <NA>
+#> Haloferax_volcanii___Halobacterium_noricense         7          <NA>       <NA>
+#> Haloferax_volcanii___Halobacterium_salinarum         7          <NA>       <NA>
+#> Haloferax_volcanii___Haloferax_mediterranei          8     Haloferax     green3
+#> Haloferax_volcanii___Salarchaeum_japonicum           7          <NA>       <NA>
+#> Salarchaeum_japonicum___Halobacterium_litoreum       9          <NA>       <NA>
+#> Salarchaeum_japonicum___Halobacterium_noricense      9          <NA>       <NA>
+#> Salarchaeum_japonicum___Halobacterium_salinarum      9          <NA>       <NA>
+#> Salarchaeum_japonicum___Haloferax_mediterranei       7          <NA>       <NA>
+#> Salarchaeum_japonicum___Haloferax_volcanii           7          <NA>       <NA>
 Halo_PercentDiff
 #>                         Halobacterium_litoreum Halobacterium_noricense
 #> Halobacterium_litoreum                 0.00000                21.18801
@@ -7422,6 +7396,14 @@ Halo_Tree
 #> 11     10    11          1.70 NA                  FALSE  5.5                21.2
 #> # ℹ 1 more variable: Scrambling_index <dbl>
 Halo_FocalClades
-#> Halobacterium genus, node ID: 10, number of genomes: 3
-#> Haloferax genus, node ID: 8, number of genomes: 2
+#> Halobacterium, node ID: 10, number of genomes: 3
+#> Haloferax, node ID: 8, number of genomes: 2
+Halo_Taxons
+#>                         Toy_trait
+#> Halobacterium_litoreum          4
+#> Halobacterium_noricense         3
+#> Halobacterium_salinarum         3
+#> Haloferax_mediterranei          2
+#> Haloferax_volcanii              2
+#> Salarchaeum_japonicum           5
 ```

@@ -9,12 +9,12 @@ formatted for the `tidytree` package.
 ## Usage
 
 ``` r
-makeTidyTree(distMat, n_bootstrap = 0)
+makeTidyTree(pairwise_matrix, n_bootstrap = 0)
 ```
 
 ## Arguments
 
-- distMat:
+- pairwise_matrix:
 
   a distance matrix
 

@@ -1686,11 +1686,11 @@ removeAssemblies(Halo_DF,          textConnection("Halobacterium_\ttest"))
 #> Haloferax_volcanii___Salarchaeum_japonicum         Salarchaeum_japonicum\nHaloferax_volcanii
 #> Salarchaeum_japonicum___Haloferax_mediterranei Salarchaeum_japonicum\nHaloferax_mediterranei
 #> Salarchaeum_japonicum___Haloferax_volcanii         Salarchaeum_japonicum\nHaloferax_volcanii
-#>                                                MRCA      focalClade focalColor
-#> Haloferax_mediterranei___Haloferax_volcanii       8 Haloferax genus     green3
-#> Haloferax_mediterranei___Salarchaeum_japonicum    7            <NA>       <NA>
-#> Haloferax_volcanii___Haloferax_mediterranei       8 Haloferax genus     green3
-#> Haloferax_volcanii___Salarchaeum_japonicum        7            <NA>       <NA>
-#> Salarchaeum_japonicum___Haloferax_mediterranei    7            <NA>       <NA>
-#> Salarchaeum_japonicum___Haloferax_volcanii        7            <NA>       <NA>
+#>                                                MRCA focalClade focalColor
+#> Haloferax_mediterranei___Haloferax_volcanii       8  Haloferax     green3
+#> Haloferax_mediterranei___Salarchaeum_japonicum    7       <NA>       <NA>
+#> Haloferax_volcanii___Haloferax_mediterranei       8  Haloferax     green3
+#> Haloferax_volcanii___Salarchaeum_japonicum        7       <NA>       <NA>
+#> Salarchaeum_japonicum___Haloferax_mediterranei    7       <NA>       <NA>
+#> Salarchaeum_japonicum___Haloferax_volcanii        7       <NA>       <NA>
 ```

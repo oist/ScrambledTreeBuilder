@@ -6,10 +6,10 @@ Summarise statistics for MRCAs
 
 ``` r
 MRCAs(
-  results,
+  pairwise_data,
   clades = NULL,
-  dim1 = "percent_difference_local",
-  dim2 = "index_avg_strandDiscord",
+  x = "percent_difference_local",
+  y = "index_avg_strandDiscord",
   center = mean,
   dispersion = sd
 )
@@ -17,20 +17,20 @@ MRCAs(
 
 ## Arguments
 
-- results:
+- pairwise_data:
 
-  A results data frame produed by
-  [`formatStats()`](https://brennern.github.io/ScrambledTreeBuilder/reference/formatStats.md),
+  A results data frame produced by
+  [`formatStats()`](https://oist.github.io/ScrambledTreeBuilder/reference/formatStats.md),
   with MRCAs annotated with
-  [`recordAncestor()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordAncestor.md).
+  [`recordAncestor()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordAncestor.md).
 
 - clades:
 
   A
-  [`FocalCladeList`](https://brennern.github.io/ScrambledTreeBuilder/reference/FocalCladeList.md)
+  [`FocalCladeList`](https://oist.github.io/ScrambledTreeBuilder/reference/FocalCladeList.md)
   object.
 
-- dim1, dim2:
+- x, y:
 
   the name of the pairwise statistics to summarise.
 
@@ -42,24 +42,14 @@ MRCAs(
 ## Value
 
 A tibble
-([tibble::tbl_df](https://tibble.tidyverse.org/reference/tbl_df-class.html))
-ready for
-[`MRCA_2D_plot`](https://brennern.github.io/ScrambledTreeBuilder/reference/MRCA_2D_plot.md).
+([tibble::tbl_df](https://tibble.tidyverse.org/reference/tbl_df-class.html)),
+the raw and aggregated information provided as one pair of `x` and `y`
+coordinates per line.
+
+This function is run directly by
+[`MRCA_2D_plot`](https://oist.github.io/ScrambledTreeBuilder/reference/MRCA_2D_plot.md),
+therefore it is not exported anymore.
 
 ## Author
 
-Charles Plessy
-
-## Examples
-
-``` r
-MRCAs(Halo_DF, Halo_FocalClades)
-#> # A tibble: 5 × 8
-#>    MRCA     x     y   xerr     yerr     n clade         color 
-#>   <dbl> <dbl> <dbl>  <dbl>    <dbl> <int> <chr>         <chr> 
-#> 1     7  28.9 0.927 1.36   0.0335      16 Other         NA    
-#> 2     8  17.0 0.682 0.0876 0.000411     2 Haloferax     green3
-#> 3     9  25.1 0.868 0.947  0.0474       6 Other         NA    
-#> 4    10  22.3 0.617 0.273  0.173        4 Halobacterium blue  
-#> 5    11  18.7 0.606 0.0104 0.00136      2 Halobacterium blue  
-```
+Charles Plessy, Takahiro Fujita

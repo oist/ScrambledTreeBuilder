@@ -22,7 +22,7 @@ inferDivergenceTimes(
 - tree:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object.
 
 - timelines:
@@ -68,7 +68,7 @@ inferDivergenceTimes(
 ## Value
 
 A named list with the following information: 1. `tree`: A
-[`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+[`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
 object with the following additional columns: `divergenceTime` (the
 estimated divergence time for the node, either coming from TimeTree or
 extrapolated from TimeTree information), `isTimeExtrapolated` (`FALSE`

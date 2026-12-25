@@ -14,7 +14,7 @@ subTree(tree_tibble, node, ...)
 - tree_tibble:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object.
 
 - node:
@@ -36,12 +36,13 @@ the subtree.
 ## See also
 
 Other Focal clade functions:
-[`eog()`](https://brennern.github.io/ScrambledTreeBuilder/reference/eog.md),
-[`focalClade()`](https://brennern.github.io/ScrambledTreeBuilder/reference/focalClade.md),
-[`recordAncestor()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
-[`recordClades()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordClades.md),
-[`subMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
-[`visualizeTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
+[`cladeBars()`](https://oist.github.io/ScrambledTreeBuilder/reference/cladeBars.md),
+[`eog()`](https://oist.github.io/ScrambledTreeBuilder/reference/eog.md),
+[`focalClade()`](https://oist.github.io/ScrambledTreeBuilder/reference/focalClade.md),
+[`recordAncestor()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordAncestor.md),
+[`recordClades()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordClades.md),
+[`subMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
+[`visualizeTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
 
 ## Author
 

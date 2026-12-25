@@ -6,25 +6,25 @@ to ease figure production
 ## Usage
 
 ``` r
-orderWithTree(m, tree)
+orderWithTree(pairwise_matrix, species_tree)
 ```
 
 ## Arguments
 
-- m:
+- pairwise_matrix:
 
   A matrix produced with
-  [`makeMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/makeMatrix.md).
+  [`makeMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeMatrix.md).
 
-- tree:
+- species_tree:
 
   A
-  [`ConvenientTblTree`](https://brennern.github.io/ScrambledTreeBuilder/reference/ConvenientTblTree.md)
+  [`stbTree`](https://oist.github.io/ScrambledTreeBuilder/reference/stbTree.md)
   object.
 
 ## Value
 
-The `m` matrix, sorted like the leaves of `tree`.
+The `pairwise_matrix` matrix, sorted like the leaves of `species_tree`.
 
 ## Author
 

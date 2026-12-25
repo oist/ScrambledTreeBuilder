@@ -7,41 +7,46 @@ each row.
 ## Usage
 
 ``` r
-recordAncestor(df, tree)
+recordAncestor(pairwise_data, tree)
 ```
 
 ## Arguments
 
-- df:
+- pairwise_data:
 
   A results data frame created with the
-  [`extractValues()`](https://brennern.github.io/ScrambledTreeBuilder/reference/extractValues.md)
+  [`extractValues()`](https://oist.github.io/ScrambledTreeBuilder/reference/extractValues.md)
   function
 
 - tree:
 
   A tree created with the
-  [`makeTidyTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/makeTidyTree.md)
+  [`makeTidyTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTidyTree.md)
   function.
 
 ## Value
 
-The `df` data frame with a new `MRCA` column.
+The `pairwise_data` data frame with a new `MRCA` column.
 
 ## See also
 
 Other Functions for trees:
-[`childSpecies()`](https://brennern.github.io/ScrambledTreeBuilder/reference/childSpecies.md),
-[`extractValues()`](https://brennern.github.io/ScrambledTreeBuilder/reference/extractValues.md),
-[`subMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subMatrix.md)
+[`ancestralStates()`](https://oist.github.io/ScrambledTreeBuilder/reference/ancestralStates.md),
+[`childSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/childSpecies.md),
+[`extractValues()`](https://oist.github.io/ScrambledTreeBuilder/reference/extractValues.md),
+[`makeTraitTibble()`](https://oist.github.io/ScrambledTreeBuilder/reference/makeTraitTibble.md),
+[`salvageSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/salvageSpecies.md),
+[`subMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
+[`subsampleSpecies()`](https://oist.github.io/ScrambledTreeBuilder/reference/subsampleSpecies.md)
 
 Other Focal clade functions:
-[`eog()`](https://brennern.github.io/ScrambledTreeBuilder/reference/eog.md),
-[`focalClade()`](https://brennern.github.io/ScrambledTreeBuilder/reference/focalClade.md),
-[`recordClades()`](https://brennern.github.io/ScrambledTreeBuilder/reference/recordClades.md),
-[`subMatrix()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
-[`subTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/subTree.md),
-[`visualizeTree()`](https://brennern.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
+[`cladeBars()`](https://oist.github.io/ScrambledTreeBuilder/reference/cladeBars.md),
+[`eog()`](https://oist.github.io/ScrambledTreeBuilder/reference/eog.md),
+[`focalClade()`](https://oist.github.io/ScrambledTreeBuilder/reference/focalClade.md),
+[`recordClades()`](https://oist.github.io/ScrambledTreeBuilder/reference/recordClades.md),
+[`subMatrix()`](https://oist.github.io/ScrambledTreeBuilder/reference/subMatrix.md),
+[`subTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/subTree.md),
+[`visualizeTree()`](https://oist.github.io/ScrambledTreeBuilder/reference/visualizeTree.md)
 
 ## Author
 

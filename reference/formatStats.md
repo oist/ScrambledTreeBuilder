@@ -29,16 +29,18 @@ on the data point.
 
 The format of the YAML files changed over time and this function has
 some commands that aim at supporting legacy formats, converting column
-names, etc.
+names, etc. All the files must have the same fields, and numeric values
+only.
 
 ## See also
 
 Other Data load functions:
-[`resultFiles()`](https://brennern.github.io/ScrambledTreeBuilder/reference/resultFiles.md)
+[`combineBranches()`](https://oist.github.io/ScrambledTreeBuilder/reference/combineBranches.md),
+[`resultFiles()`](https://oist.github.io/ScrambledTreeBuilder/reference/resultFiles.md)
 
 ## Author
 
-Noah Brenner
+Noa Brenner
 
 Charles Plessy
 
